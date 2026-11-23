@@ -17,7 +17,7 @@ interface ProductItem {
   basePrice: number;
   rating: number;
   reviewCount: number;
-  category?: { name: string; slug: string };
+  category?: { name: string; slug: string } | null;
   images: Array<{ url: string; alt?: string | null }>;
   variants: Array<{ id: string; name: string; price: number }>;
 }

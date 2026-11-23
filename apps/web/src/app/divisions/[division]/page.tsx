@@ -71,7 +71,7 @@ export default async function DivisionDetailPage({ params }: Props) {
           </p>
         </div>
 
-        <ProductGrid products={products} />
+        <ProductGrid products={products as any} />
       </div>
     </div>
   );

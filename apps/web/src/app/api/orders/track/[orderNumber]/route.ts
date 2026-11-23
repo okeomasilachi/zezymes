@@ -5,8 +5,10 @@ export async function GET(
   req: Request,
   { params }: { params: Promise<{ orderNumber: string }> }
 ) {
+  let orderNumber = "ZE-DEMO";
   try {
-    const { orderNumber } = await params;
+    const resolved = await params;
+    orderNumber = resolved.orderNumber;
     const { searchParams } = new URL(req.url);
     const identifier = searchParams.get("identifier");
 
