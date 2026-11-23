@@ -1,0 +1,436 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// -------------------------------------------------------------
+// Authentication (Better Auth Compatible)
+// -------------------------------------------------------------
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          String    @default("CUSTOMER") // SUPER_ADMIN, STORE_MANAGER, CUSTOMER
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  sessions      Session[]
+  accounts      Account[]
+  profile       CustomerProfile?
+  orders        Order[]
+  reviews       ProductReview[]
+  cart          Cart?
+  wishlist      Wishlist?
+  auditLogs     AuditLog[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  userId                String
+  accountId             String
+  providerId            String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+// -------------------------------------------------------------
+// Customer Profiles & Addresses
+// -------------------------------------------------------------
+model CustomerProfile {
+  id        String    @id @default(cuid())
+  userId    String    @unique
+  phone     String?
+  company   String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  addresses Address[]
+}
+
+model Address {
+  id         String          @id @default(cuid())
+  profileId  String
+  type       String          @default("SHIPPING") // SHIPPING, BILLING
+  fullName   String
+  phone      String
+  street     String
+  city       String
+  state      String          // Nigerian state (e.g., FCT Abuja, Lagos, Nasarawa)
+  lga        String?         // Local Government Area
+  postalCode String?
+  isDefault  Boolean         @default(false)
+
+  profile    CustomerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+// -------------------------------------------------------------
+// Product Divisions & Categories
+// -------------------------------------------------------------
+model ProductDivision {
+  id          String            @id @default(cuid())
+  name        String            @unique
+  slug        String            @unique
+  description String
+  image       String?
+  order       Int               @default(0)
+  createdAt   DateTime          @default(now())
+
+  categories  ProductCategory[]
+  products    Product[]
+}
+
+model ProductCategory {
+  id          String          @id @default(cuid())
+  divisionId  String
+  name        String
+  slug        String          @unique
+  description String?
+  image       String?
+  order       Int             @default(0)
+  createdAt   DateTime        @default(now())
+
+  division    ProductDivision @relation(fields: [divisionId], references: [id], onDelete: Cascade)
+  products    Product[]
+}
+
+// -------------------------------------------------------------
+// Products, Variants & Inventory
+// -------------------------------------------------------------
+model Product {
+  id               String          @id @default(cuid())
+  divisionId       String
+  categoryId       String
+  name             String
+  slug             String          @unique
+  sku              String          @unique
+  shortDescription String
+  description      String
+  basePrice        Float
+  compareAtPrice   Float?
+  isFeatured       Boolean         @default(false)
+  isAvailable      Boolean         @default(true)
+  stockQuantity    Int             @default(100)
+  rating           Float           @default(5.0)
+  reviewCount      Int             @default(0)
+  unit             String          @default("Bottle")
+  dosageGuide      String?
+  specifications   String?         // JSON string
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  division         ProductDivision @relation(fields: [divisionId], references: [id])
+  category         ProductCategory @relation(fields: [categoryId], references: [id])
+  variants         ProductVariant[]
+  images           ProductImage[]
+  reviews          ProductReview[]
+  orderItems       OrderItem[]
+  cartItems        CartItem[]
+  wishlistItems    WishlistItem[]
+}
+
+model ProductVariant {
+  id             String      @id @default(cuid())
+  productId      String
+  name           String      // e.g. "1 Litre", "600 ml", "5 Litres", "Industrial 20L"
+  sku            String      @unique
+  size           String?
+  color          String?
+  price          Float
+  compareAtPrice Float?
+  stockQuantity  Int         @default(50)
+  isAvailable    Boolean     @default(true)
+
+  product        Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderItems     OrderItem[]
+  cartItems      CartItem[]
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  url       String
+  alt       String?
+  isPrimary Boolean  @default(false)
+  order     Int      @default(0)
+
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model ProductReview {
+  id         String   @id @default(cuid())
+  productId  String
+  userId     String?
+  authorName String
+  rating     Int      @default(5)
+  title      String?
+  comment    String
+  isApproved Boolean  @default(true)
+  createdAt  DateTime @default(now())
+
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+// -------------------------------------------------------------
+// Cart & Wishlist
+// -------------------------------------------------------------
+model Cart {
+  id        String     @id @default(cuid())
+  userId    String?    @unique
+  sessionId String?    @unique
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+}
+
+model CartItem {
+  id        String          @id @default(cuid())
+  cartId    String
+  productId String
+  variantId String?
+  quantity  Int             @default(1)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  cart      Cart            @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product   Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variant   ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+}
+
+model Wishlist {
+  id        String         @id @default(cuid())
+  userId    String         @unique
+  createdAt DateTime       @default(now())
+
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     WishlistItem[]
+}
+
+model WishlistItem {
+  id         String   @id @default(cuid())
+  wishlistId String
+  productId  String
+  createdAt  DateTime @default(now())
+
+  wishlist   Wishlist @relation(fields: [wishlistId], references: [id], onDelete: Cascade)
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([wishlistId, productId])
+}
+
+// -------------------------------------------------------------
+// Orders, Checkout & Payments
+// -------------------------------------------------------------
+model Order {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique
+  userId          String?
+  guestEmail      String?
+  customerName    String
+  customerPhone   String
+  status          String      @default("PENDING_PAYMENT") // PENDING_PAYMENT, PAID, PROCESSING, READY_FOR_DISPATCH, SHIPPED, DELIVERED, CANCELLED
+  paymentStatus   String      @default("UNPAID")          // UNPAID, PAID, FAILED, REFUNDED
+  deliveryMethod  String      @default("STANDARD")        // STANDARD, EXPRESS, PICKUP
+  shippingAddress String      // Serialized JSON address
+  subtotal        Float
+  deliveryFee     Float       @default(0)
+  discountAmount  Float       @default(0)
+  totalAmount     Float
+  trackingNumber  String?
+  notes           String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  user            User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items           OrderItem[]
+  payments        Payment[]
+}
+
+model OrderItem {
+  id          String          @id @default(cuid())
+  orderId     String
+  productId   String
+  variantId   String?
+  productName String
+  variantName String?
+  unitPrice   Float
+  quantity    Int
+  totalPrice  Float
+
+  order       Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product         @relation(fields: [productId], references: [id])
+  variant     ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+}
+
+model Payment {
+  id             String   @id @default(cuid())
+  orderId        String
+  provider       String   // PAYSTACK, FLUTTERWAVE, CASH_ON_DELIVERY
+  reference      String   @unique
+  amount         Float
+  currency       String   @default("NGN")
+  status         String   // PENDING, SUCCESS, FAILED
+  channel        String?
+  ipAddress      String?
+  paidAt         DateTime?
+  rawData        String?  // JSON response from Paystack
+  createdAt      DateTime @default(now())
+
+  order          Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Coupon {
+  id             String    @id @default(cuid())
+  code           String    @unique
+  discountType   String    @default("PERCENTAGE") // PERCENTAGE, FIXED
+  discountValue  Float
+  minOrderValue  Float     @default(0)
+  maxUses        Int       @default(100)
+  usedCount      Int       @default(0)
+  isActive       Boolean   @default(true)
+  expiresAt      DateTime?
+  createdAt      DateTime  @default(now())
+}
+
+// -------------------------------------------------------------
+// Blog, Educational & Inquiries
+// -------------------------------------------------------------
+model BlogPost {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  excerpt     String
+  content     String
+  coverImage  String?
+  author      String    @default("Zenith Biotech Team")
+  category    String
+  readingTime String    @default("5 min read")
+  isPublished Boolean   @default(true)
+  publishedAt DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model ContactEnquiry {
+  id            String   @id @default(cuid())
+  name          String
+  email         String
+  phone         String
+  division      String   @default("General")
+  subject       String
+  message       String
+  status        String   @default("NEW") // NEW, IN_PROGRESS, RESOLVED, CLOSED
+  internalNotes String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model DistributorApplication {
+  id                String   @id @default(cuid())
+  companyName       String
+  contactName       String
+  email             String
+  phone             String
+  state             String
+  businessType      String
+  yearsInOperation  Int      @default(1)
+  expectedVolume    String?
+  message           String?
+  status            String   @default("PENDING") // PENDING, UNDER_REVIEW, APPROVED, REJECTED
+  internalNotes     String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model QuoteRequest {
+  id                String   @id @default(cuid())
+  name              String
+  email             String
+  phone             String
+  organization      String?
+  productsInterest  String   // Comma-separated or description
+  estimatedVolume   String
+  notes             String?
+  status            String   @default("PENDING") // PENDING, QUOTED, CLOSED
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model CookieConsent {
+  id          String   @id @default(cuid())
+  ipHash      String?
+  necessary   Boolean  @default(true)
+  analytics   Boolean  @default(false)
+  marketing   Boolean  @default(false)
+  functional  Boolean  @default(false)
+  version     String   @default("1.0")
+  createdAt   DateTime @default(now())
+}
+
+model SiteSetting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  details   String?  // JSON string
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}

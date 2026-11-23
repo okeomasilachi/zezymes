@@ -1,0 +1,19 @@
+{
+  "name": "zenith-energy-enzymes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zenith Energy Enzymes Group fullstack application with NestJS API and Next.js + shadcn/ui frontend and Better Auth",
+  "scripts": {
+    "postinstall": "pnpm --filter @zenith/database run db:generate",
+    "dev": "pnpm --parallel run dev",
+    "dev:api": "pnpm --filter @zenith/api run dev",
+    "dev:web": "pnpm --filter @zenith/web run dev",
+    "build": "pnpm --filter @zenith/api run build && pnpm --filter @zenith/web run build",
+    "build:web": "pnpm --filter @zenith/web run build",
+    "start": "pnpm --parallel run start",
+    "lint": "pnpm -r run lint"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}
