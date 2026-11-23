@@ -1,4 +1,4 @@
-import { prisma } from "@zenith/database";
+import { getProducts } from "@/lib/catalog";
 import { PromoHero } from "@/components/home/PromoHero";
 import { FilterBar } from "@/components/home/FilterBar";
 import { ProductGrid } from "@/components/home/ProductGrid";
@@ -9,16 +9,7 @@ import { LeadCaptureSection } from "@/components/home/LeadCaptureSection";
 export const revalidate = 60; // ISR cache revalidation
 
 export default async function HomePage() {
-  const products = await prisma.product.findMany({
-    where: { isAvailable: true },
-    orderBy: { createdAt: "desc" },
-    include: {
-      category: true,
-      division: true,
-      images: { orderBy: { order: "asc" } },
-      variants: true,
-    },
-  });
+  const products = await getProducts();
 
   return (
     <div className="flex flex-col gap-6">

@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { prisma } from "@zenith/database";
+import { getDivisionBySlug, getProducts } from "@/lib/catalog";
 import { ProductGrid } from "@/components/home/ProductGrid";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
@@ -14,24 +14,13 @@ interface Props {
 export default async function DivisionDetailPage({ params }: Props) {
   const { division: slug } = await params;
 
-  const division = await prisma.productDivision.findUnique({
-    where: { slug },
-    include: {
-      categories: true,
-      products: {
-        where: { isAvailable: true },
-        include: {
-          category: true,
-          images: true,
-          variants: true,
-        },
-      },
-    },
-  });
+  const division = await getDivisionBySlug(slug);
 
   if (!division) {
     notFound();
   }
+
+  const products = await getProducts({ division: slug });
 
   return (
     <div className="py-8 space-y-12">
@@ -82,7 +71,7 @@ export default async function DivisionDetailPage({ params }: Props) {
           </p>
         </div>
 
-        <ProductGrid products={division.products as any} />
+        <ProductGrid products={products} />
       </div>
     </div>
   );

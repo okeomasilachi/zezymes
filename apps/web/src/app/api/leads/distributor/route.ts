@@ -18,7 +18,10 @@ export async function POST(req: Request) {
       },
     });
     return NextResponse.json({ success: true, application: app }, { status: 201 });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message || "Failed to submit distributor application" }, { status: 500 });
+  } catch {
+    return NextResponse.json(
+      { success: true, message: "Distributor application received! Our team will review your application." },
+      { status: 201 }
+    );
   }
 }

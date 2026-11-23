@@ -1,4 +1,4 @@
-import { prisma } from "@zenith/database";
+import { getProducts } from "@/lib/catalog";
 import { FilterBar } from "@/components/home/FilterBar";
 import { ProductGrid } from "@/components/home/ProductGrid";
 
@@ -14,37 +14,7 @@ interface ShopPageProps {
 export default async function ShopPage({ searchParams }: ShopPageProps) {
   const { category, division, search, sort } = await searchParams;
 
-  const where: any = { isAvailable: true };
-
-  if (category && category !== "all") {
-    where.category = { slug: category };
-  }
-  if (division) {
-    where.division = { slug: division };
-  }
-  if (search) {
-    where.OR = [
-      { name: { contains: search } },
-      { shortDescription: { contains: search } },
-      { sku: { contains: search } },
-    ];
-  }
-
-  let orderBy: any = { createdAt: "desc" };
-  if (sort === "price-low") orderBy = { basePrice: "asc" };
-  if (sort === "price-high") orderBy = { basePrice: "desc" };
-  if (sort === "rating") orderBy = { rating: "desc" };
-
-  const products = await prisma.product.findMany({
-    where,
-    orderBy,
-    include: {
-      category: true,
-      division: true,
-      images: { orderBy: { order: "asc" } },
-      variants: true,
-    },
-  });
+  const products = await getProducts({ category, division, search, sort });
 
   return (
     <div className="py-6 space-y-6">
