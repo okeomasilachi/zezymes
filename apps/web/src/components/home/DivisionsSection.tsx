@@ -16,7 +16,7 @@ export function DivisionsSection() {
       description:
         "Organic liquid fertilizers, soil rejuvenators, and digestive enzymes designed to double farm yields and safeguard livestock vitality.",
       image: "/images/products/agric-zyme-3x.svg",
-      href: "/divisions/agro",
+      href: "/programs/agro",
     },
     {
       id: "envirotech",
@@ -26,7 +26,7 @@ export function DivisionsSection() {
       description:
         "High-performance bio-catalytic enzymes for hydrocarbon sludge degradation, crude oil spill remediation, and industrial effluent cleanup.",
       image: "/images/products/envirotech.svg",
-      href: "/divisions/envirotech",
+      href: "/programs/envirotech",
     },
     {
       id: "nutrition",
@@ -36,7 +36,7 @@ export function DivisionsSection() {
       description:
         "Cellular antioxidants, Co-enzyme Q10 formulations, and vital metabolic nutrients supporting cardiovascular vitality and longevity.",
       image: "/images/products/life-zyme.svg",
-      href: "/divisions/nutrition",
+      href: "/programs/nutrition",
     },
     {
       id: "personal-care",
@@ -46,7 +46,7 @@ export function DivisionsSection() {
       description:
         "All-natural, non-toxic pet shampoos, odor-eliminating enzyme coats, and gentle dermal hygiene solutions for families.",
       image: "/images/products/fur-zyme.svg",
-      href: "/divisions/personal-care",
+      href: "/programs/personal-care",
     },
   ];
 
@@ -54,7 +54,7 @@ export function DivisionsSection() {
     <section className="container mx-auto px-4 py-16">
       <div className="text-center max-w-2xl mx-auto mb-12">
         <span className="text-xs font-bold uppercase tracking-widest text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">
-          Core Operating Divisions
+          Core Operating Programs
         </span>
         <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-3">
           Specialized Bio-Enzyme Solutions Across Industries
@@ -107,7 +107,7 @@ export function DivisionsSection() {
                     className="w-full h-11 rounded-full border-slate-200 hover:border-[#003d29] hover:bg-[#003d29] hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-2"
                   >
                     <Link href={div.href}>
-                      <span>Explore Division Products</span>
+                      <span>Explore Program Solutions</span>
                       <ArrowRight className="size-3.5" />
                     </Link>
                   </Button>

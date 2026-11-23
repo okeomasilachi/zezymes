@@ -77,7 +77,7 @@ export function Navbar() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-72 p-2 rounded-2xl border border-slate-100 shadow-xl bg-white/95 backdrop-blur-md">
               <DropdownMenuLabel className="text-[10px] uppercase text-slate-400 font-bold tracking-wider px-3 py-1.5">
-                Our Divisions
+                Our Programs
               </DropdownMenuLabel>
               <DropdownMenuItem asChild>
                 <Link
@@ -172,8 +172,8 @@ export function Navbar() {
           <Link href="/shop?sort=newest" className="hover:text-[#003d29] transition-colors">
             What&apos;s New
           </Link>
-          <Link href="/divisions" className="hover:text-[#003d29] transition-colors">
-            Divisions
+          <Link href="/programs" className="hover:text-[#003d29] transition-colors">
+            Programs
           </Link>
           <Link href="/about" className="hover:text-[#003d29] transition-colors">
             About Us
@@ -328,11 +328,11 @@ export function Navbar() {
                     All Products
                   </Link>
                   <Link
-                    href="/divisions"
+                    href="/programs"
                     onClick={() => setIsMobileNavOpen(false)}
                     className="py-2.5 px-3 rounded-lg hover:bg-slate-100"
                   >
-                    Divisions
+                    Programs
                   </Link>
                   <Link
                     href="/about"

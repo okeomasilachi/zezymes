@@ -102,4 +102,6 @@ export async function getDivisionBySlug(slug: string) {
   return FALLBACK_DIVISIONS.find((d) => d.slug === slug) || null;
 }
 
+export const getProgramBySlug = getDivisionBySlug;
+
 export * from "./catalog-data";

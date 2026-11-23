@@ -49,35 +49,35 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Col 2: Business Divisions */}
+          {/* Col 2: Business Programs */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-widest text-emerald-400">
-              Our Divisions
+              Our Programs
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link href="/divisions/agro" className="hover:text-white transition-colors">
+                <Link href="/programs/agro" className="hover:text-white transition-colors">
                   Enzymes Agro
                 </Link>
               </li>
               <li>
-                <Link href="/divisions/envirotech" className="hover:text-white transition-colors">
+                <Link href="/programs/envirotech" className="hover:text-white transition-colors">
                   Enzymes EnviroTech
                 </Link>
               </li>
               <li>
-                <Link href="/divisions/nutrition" className="hover:text-white transition-colors">
+                <Link href="/programs/nutrition" className="hover:text-white transition-colors">
                   Enzymes Nutrition
                 </Link>
               </li>
               <li>
-                <Link href="/divisions/personal-care" className="hover:text-white transition-colors">
+                <Link href="/programs/personal-care" className="hover:text-white transition-colors">
                   Enzymes Personal Care
                 </Link>
               </li>
               <li>
-                <Link href="/divisions" className="hover:text-white transition-colors font-semibold text-emerald-300">
-                  All Divisions Overview
+                <Link href="/programs" className="hover:text-white transition-colors font-semibold text-emerald-300">
+                  All Programs Overview
                 </Link>
               </li>
             </ul>
