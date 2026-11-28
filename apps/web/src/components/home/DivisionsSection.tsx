@@ -15,7 +15,7 @@ export function DivisionsSection() {
       badge: "Agriculture & Livestock",
       description:
         "Organic liquid fertilizers, soil rejuvenators, and digestive enzymes designed to double farm yields and safeguard livestock vitality.",
-      image: "/images/products/agric-zyme-3x.svg",
+      image: "/images/products/agric-zyme-3x.jpeg",
       href: "/programs/agro",
     },
     {
@@ -25,7 +25,7 @@ export function DivisionsSection() {
       badge: "Oilfield & Ecology",
       description:
         "High-performance bio-catalytic enzymes for hydrocarbon sludge degradation, crude oil spill remediation, and industrial effluent cleanup.",
-      image: "/images/products/envirotech.svg",
+      image: "/images/products/evergreen-zyme.jpeg",
       href: "/programs/envirotech",
     },
     {
@@ -35,7 +35,7 @@ export function DivisionsSection() {
       badge: "Human Wellness",
       description:
         "Cellular antioxidants, Co-enzyme Q10 formulations, and vital metabolic nutrients supporting cardiovascular vitality and longevity.",
-      image: "/images/products/life-zyme.svg",
+      image: "/images/products/fish-zyme.jpeg",
       href: "/programs/nutrition",
     },
     {
@@ -45,7 +45,7 @@ export function DivisionsSection() {
       badge: "Pet Care & Hygiene",
       description:
         "All-natural, non-toxic pet shampoos, odor-eliminating enzyme coats, and gentle dermal hygiene solutions for families.",
-      image: "/images/products/fur-zyme.svg",
+      image: "/images/products/poultry-zyme.jpeg",
       href: "/programs/personal-care",
     },
   ];

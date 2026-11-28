@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   TrendingUp,
   Sprout,
-  Palmtree,
+  TreePine,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -83,7 +83,7 @@ export function PromoHero() {
         <div className="relative w-full lg:w-1/2 flex items-center justify-center lg:justify-end">
           <div className="relative w-80 h-96 sm:w-96 sm:h-[420px] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/80 bg-white group">
             <Image
-              src="/images/products/prod-detail-price-2.jpeg"
+              src="/images/products/ag-zyme.jpeg"
               alt="AG Zyme Organic Home Gardening Kit"
               fill
               priority
@@ -133,7 +133,7 @@ export function PromoHero() {
           <div className="pt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 mt-4">
             <div>
               <div className="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Complete Package Price</div>
-              <div className="text-2xl font-black text-white">₦60,000 <span className="text-xs font-normal text-emerald-200">(4 Seedlings + Evergreen Zyme)</span></div>
+              <div className="text-2xl font-black text-white">₦38,500 <span className="text-xs font-normal text-emerald-200">(4 Seedlings + Evergreen Zyme)</span></div>
             </div>
 
             <div className="flex items-center gap-2">
@@ -166,7 +166,7 @@ export function PromoHero() {
               controls
               playsInline
               preload="metadata"
-              poster="/images/products/prod-detail-price-1.jpeg"
+              poster="/images/products/evergreen-zyme.jpeg"
               className="w-full h-full object-cover"
             >
               <source src="/videos/zezymes-agro.mp4" type="video/mp4" />

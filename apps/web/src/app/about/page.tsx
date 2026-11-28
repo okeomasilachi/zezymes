@@ -25,7 +25,7 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 relative aspect-square max-h-[460px] rounded-3xl overflow-hidden shadow-xl border border-slate-100 bg-white p-4">
             <Image
-              src="/images/products/prod-detail-price-2.jpeg"
+              src="/images/products/ag-zyme.jpeg"
               alt="ZèE Enzymes Agricultural Innovation"
               fill
               className="object-contain p-2"

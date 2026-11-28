@@ -60,7 +60,7 @@ export function ProductGrid({ products }: { products: ProductItem[] }) {
             const primaryImage =
               product.images && product.images.length > 0
                 ? product.images[0].url
-                : "/images/products/agric-zyme-3x.svg";
+                : "/images/products/agric-zyme-3x.jpeg";
             const inWishlist = isInWishlist(product.id);
 
             return (

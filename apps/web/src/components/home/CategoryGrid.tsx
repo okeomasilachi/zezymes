@@ -10,7 +10,7 @@ export function CategoryGrid() {
     {
       title: "Turnkey Planting Kits",
       items: "AG Zyme Home Garden Kit & Coconut Wealth Kit",
-      image: "/images/products/prod-detail-price-2.jpeg",
+      image: "/images/products/ag-zyme.jpeg",
       href: "/shop?category=planting-kits",
     },
     {

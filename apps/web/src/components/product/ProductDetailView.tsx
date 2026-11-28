@@ -38,7 +38,7 @@ export function ProductDetailView({ product, relatedProducts }: { product: any; 
       ? product.images
       : [
           {
-            url: "/images/products/agric-zyme-3x.svg",
+            url: "/images/products/agric-zyme-3x.jpeg",
             alt: product.name,
           },
         ];
@@ -324,6 +324,47 @@ export function ProductDetailView({ product, relatedProducts }: { product: any; 
           <TabsContent value="description" className="space-y-4 text-slate-700 leading-relaxed text-sm max-w-3xl">
             <h3 className="text-lg font-bold text-slate-900">Product Overview</h3>
             <p className="whitespace-pre-line">{product.description}</p>
+
+            {product.packageContents && product.packageContents.length > 0 && (
+              <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-100 space-y-2">
+                <h4 className="font-bold text-[#003d29] text-sm">Package Contents</h4>
+                <ul className="space-y-1.5">
+                  {product.packageContents.map((item: string, idx: number) => (
+                    <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-800">
+                      <span className="text-emerald-700 font-bold shrink-0">✓</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {product.includedSeeds && product.includedSeeds.length > 0 && (
+              <div className="p-4 rounded-xl bg-amber-50/50 border border-amber-200 space-y-2">
+                <h4 className="font-bold text-amber-900 text-sm">Included Vegetable Seed Varieties</h4>
+                <div className="flex flex-wrap gap-2">
+                  {product.includedSeeds.map((seed: string, idx: number) => (
+                    <span key={idx} className="px-3 py-1 rounded-full bg-white border border-amber-300 text-amber-900 text-xs font-semibold shadow-2xs">
+                      🌱 {seed}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {product.targetAudience && product.targetAudience.length > 0 && (
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs sm:text-sm">
+                <h4 className="font-bold text-slate-900">Target Audience &amp; Suitable Environments</h4>
+                <div className="flex flex-wrap gap-1.5">
+                  {product.targetAudience.map((aud: string, idx: number) => (
+                    <span key={idx} className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 text-xs">
+                      {aud}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {product.uses && (
               <div className="pt-2">
                 <h4 className="font-bold text-slate-900 text-sm mb-1">Uses &amp; Target Applications</h4>
