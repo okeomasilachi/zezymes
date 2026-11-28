@@ -306,36 +306,101 @@ export function ProductDetailView({ product, relatedProducts }: { product: any; 
       {/* Tabs Below Product Detail */}
       <div className="mt-16 pt-8 border-t border-slate-200">
         <Tabs defaultValue="description" className="w-full">
-          <TabsList className="grid grid-cols-3 max-w-md mb-8">
-            <TabsTrigger value="description" className="font-bold">
+          <TabsList className="grid grid-cols-4 max-w-xl mb-8">
+            <TabsTrigger value="description" className="font-bold text-xs sm:text-sm">
               Description
             </TabsTrigger>
-            <TabsTrigger value="specifications" className="font-bold">
-              Dosage & Guide
+            <TabsTrigger value="guide" className="font-bold text-xs sm:text-sm">
+              Application Guide
             </TabsTrigger>
-            <TabsTrigger value="reviews" className="font-bold">
+            <TabsTrigger value="benefits" className="font-bold text-xs sm:text-sm">
+              Benefits
+            </TabsTrigger>
+            <TabsTrigger value="reviews" className="font-bold text-xs sm:text-sm">
               Reviews ({product.reviewCount || 120})
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="description" className="space-y-4 text-slate-700 leading-relaxed text-sm max-w-3xl">
             <h3 className="text-lg font-bold text-slate-900">Product Overview</h3>
-            <p>{product.description}</p>
-            <p className="pt-2">
-              All Zenith Energy Enzymes products are manufactured under rigorous eco-conscious biological quality controls, without harmful synthetic chemical fillers or artificial additives.
+            <p className="whitespace-pre-line">{product.description}</p>
+            {product.uses && (
+              <div className="pt-2">
+                <h4 className="font-bold text-slate-900 text-sm mb-1">Uses &amp; Target Applications</h4>
+                <p className="text-slate-600">{product.uses}</p>
+              </div>
+            )}
+            <p className="pt-2 text-xs text-slate-500 border-t border-slate-100">
+              ZèE ENZYMES · Agriculture Powered by Nature · When Results Matter. Manufactured under certified biological quality standards.
             </p>
           </TabsContent>
 
-          <TabsContent value="specifications" className="space-y-4 text-slate-700 text-sm max-w-2xl">
-            <h3 className="text-lg font-bold text-slate-900">Application Instructions</h3>
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <p className="font-semibold text-slate-800">Recommended Dosage:</p>
-              <p className="mt-1 text-slate-600">{product.dosageGuide || "Follow packaging recommendations or consult technical field staff."}</p>
+          <TabsContent value="guide" className="space-y-4 text-slate-700 text-sm max-w-3xl">
+            <h3 className="text-lg font-bold text-slate-900">How to Use &amp; Application Instructions</h3>
+            
+            {product.howToUse && (
+              <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-100 space-y-1">
+                <p className="font-bold text-[#003d29]">Step-by-Step Instructions:</p>
+                <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">{product.howToUse}</p>
+              </div>
+            )}
+
+            {product.applicationMethod && (
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+                <p className="font-bold text-slate-900">Application Method:</p>
+                <p className="text-slate-600 mt-0.5">{product.applicationMethod}</p>
+              </div>
+            )}
+
+            {product.howOftenToApply && (
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+                <p className="font-bold text-slate-900">How Often to Apply:</p>
+                <p className="text-slate-600 mt-0.5">{product.howOftenToApply}</p>
+              </div>
+            )}
+
+            {product.seasonalRecommendations && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                {product.seasonalRecommendations.wetSeason && (
+                  <div className="p-3.5 rounded-xl bg-blue-50/50 border border-blue-100">
+                    <p className="font-bold text-blue-900 text-xs uppercase tracking-wider">Wet Season Recommendation</p>
+                    <p className="text-slate-700 text-xs mt-1">{product.seasonalRecommendations.wetSeason}</p>
+                  </div>
+                )}
+                {product.seasonalRecommendations.drySeason && (
+                  <div className="p-3.5 rounded-xl bg-amber-50/50 border border-amber-100">
+                    <p className="font-bold text-amber-900 text-xs uppercase tracking-wider">Dry Season Recommendation</p>
+                    <p className="text-slate-700 text-xs mt-1">{product.seasonalRecommendations.drySeason}</p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="text-xs text-slate-500 pt-2 border-t border-slate-100 flex flex-wrap gap-4">
+              <span>SKU: {product.sku}</span>
+              <span>Package Size: {product.packageSizes || "Standard Pack"}</span>
+              <span>Nationwide Delivery: Available</span>
             </div>
-            <div className="text-xs text-slate-500">
-              <p>SKU: {product.sku}</p>
-              <p className="mt-1">Packaging: Sealed tamper-evident container</p>
-            </div>
+          </TabsContent>
+
+          <TabsContent value="benefits" className="space-y-4 text-slate-700 text-sm max-w-3xl">
+            <h3 className="text-lg font-bold text-slate-900">Verified Benefits</h3>
+            {product.benefits && product.benefits.length > 0 ? (
+              <ul className="space-y-2.5">
+                {product.benefits.map((b: string, i: number) => (
+                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                    <span className="size-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
+                      ✓
+                    </span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-xs text-slate-500">
+                Improves yield, enriches soil nutrients, restores degraded land, and boosts farmer profitability.
+              </p>
+            )}
           </TabsContent>
 
           <TabsContent value="reviews" className="space-y-4 max-w-3xl">
@@ -343,7 +408,7 @@ export function ProductDetailView({ product, relatedProducts }: { product: any; 
             <div className="space-y-3">
               <div className="p-4 rounded-xl border border-slate-100 bg-white">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="font-bold text-sm text-slate-900">Verified Agro Producer</span>
+                  <span className="font-bold text-sm text-slate-900">Verified Commercial Grower</span>
                   <div className="flex text-[#008450]">
                     {[...Array(5)].map((_, i) => (
                       <Star key={i} className="size-3.5 fill-[#008450] text-[#008450]" />
@@ -351,7 +416,7 @@ export function ProductDetailView({ product, relatedProducts }: { product: any; 
                   </div>
                 </div>
                 <p className="text-xs text-slate-600">
-                  Exceptional results in vegetative vitality and root elongation within two weeks of first foliar spray.
+                  Exceptional results in vegetative vitality, rapid root establishment, and pest resistance within two weeks. When results matter, ZèE delivers!
                 </p>
               </div>
             </div>

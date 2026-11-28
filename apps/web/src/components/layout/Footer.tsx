@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Sprout, Phone, Mail, MapPin, ShieldCheck } from "lucide-react";
 
@@ -12,21 +13,26 @@ export function Footer() {
           {/* Col 1: Corporate Brand */}
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="size-10 rounded-full bg-emerald-600 flex items-center justify-center text-white shadow-sm">
-                <Sprout className="size-6" />
+              <div className="relative size-12 rounded-xl overflow-hidden bg-white p-1 shrink-0 border border-emerald-500/20 shadow-xs">
+                <Image
+                  src="/logo.png"
+                  alt="Zenith Energy Enzymes"
+                  fill
+                  className="object-contain p-0.5"
+                />
               </div>
               <div className="flex flex-col">
                 <span className="text-xl font-black text-white tracking-tight">
-                  Zenith<span className="text-emerald-400">Enzymes</span>
+                  ZèE <span className="text-emerald-400">Enzymes</span>
                 </span>
-                <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-                  Inc. Established 2003
+                <span className="text-[10px] font-bold text-emerald-300 uppercase tracking-wider">
+                  Agriculture Powered by Nature
                 </span>
               </div>
             </Link>
 
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
-              Eco-conscious enterprise providing cutting-edge, certified biological enzyme formulations across agriculture, aquaculture, industrial environmental remediation, and preventive nutrition.
+              Zenith Energy Enzymes Inc. (Est. 2003) — When Results Matter. Organic agricultural enzymes, high-yield turnkey kits (Coconut Wealth Kit, AG Zyme Home Gardening Kit), and specialized eco-friendly crop & livestock solutions.
             </p>
 
             <div className="space-y-2 text-xs text-slate-400 pt-2">

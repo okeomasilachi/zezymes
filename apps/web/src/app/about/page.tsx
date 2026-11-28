@@ -23,24 +23,27 @@ export default function AboutPage() {
       {/* Narrative & Visual */}
       <section className="container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 relative h-[420px] rounded-3xl overflow-hidden shadow-xl border border-slate-100">
+          <div className="lg:col-span-6 relative aspect-square max-h-[460px] rounded-3xl overflow-hidden shadow-xl border border-slate-100 bg-white p-4">
             <Image
-              src="/images/hero/hero-enzymes.svg"
-              alt="Agricultural Biotechnology Innovation"
+              src="/images/products/prod-detail-price-2.jpeg"
+              alt="ZèE Enzymes Agricultural Innovation"
               fill
-              className="object-contain p-4 bg-[#FBF0E4]"
+              className="object-contain p-2"
             />
           </div>
 
           <div className="lg:col-span-6 space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-[#003d29] text-xs font-bold uppercase tracking-wider">
+              <span>ZèE ENZYMES · When Results Matter</span>
+            </div>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-              ...When Results Matter
+              Agriculture Powered by Nature
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Founded in 2003, Zenith Energy Enzymes began with a clear purpose: harnessing the organic potency of specialized enzymes to solve complex agricultural, environmental, and veterinary challenges without the ecological degradation associated with synthetic chemicals.
+              Founded in 2003, Zenith Energy Enzymes began with a clear mission: harnessing the organic potency of specialized enzymes to solve complex agricultural, food security, and environmental challenges without the ecological degradation associated with synthetic chemicals.
             </p>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Headquartered at KM 37 Abuja–Keffi Expressway in Nasarawa State, Nigeria, our operations span four specialized operational divisions: <strong>Enzymes Agro</strong>, <strong>Enzymes EnviroTech</strong>, <strong>Enzymes Nutrition</strong>, and <strong>Enzymes Personal Care</strong>.
+              Headquartered at KM 37 Abuja–Keffi Expressway in Nasarawa State, Nigeria, our operations span proven agricultural solutions: <strong>Agric Zyme 3x</strong>, <strong>AG Zyme</strong>, <strong>Evergreen Zyme</strong>, <strong>Urea Zyme</strong>, <strong>NPK Zyme</strong>, <strong>Pesti Zyme</strong>, <strong>Poultry Zyme</strong>, <strong>Fish Zyme</strong>, <strong>Livestock Zyme</strong>, and turnkey wealth creation initiatives like the <strong>Coconut Wealth Kit</strong> and <strong>AG Zyme Home Gardening Kit</strong>.
             </p>
 
             <div className="grid grid-cols-2 gap-4 pt-2">
@@ -50,7 +53,7 @@ export default function AboutPage() {
               </div>
               <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-slate-100">
                 <span className="text-2xl font-black text-[#003d29]">100%</span>
-                <p className="text-xs text-slate-500 font-semibold mt-0.5">Organic & Eco-Conscious Formulations</p>
+                <p className="text-xs text-slate-500 font-semibold mt-0.5">Organic &amp; Eco-Conscious Formulations</p>
               </div>
             </div>
           </div>

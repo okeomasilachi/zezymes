@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -52,15 +53,21 @@ export function Navbar() {
       <div className="container mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-          <div className="size-10 rounded-full bg-[#003d29] flex items-center justify-center text-white shadow-sm transition-transform group-hover:scale-105">
-            <Sprout className="size-6 text-emerald-300" />
+          <div className="relative size-11 rounded-xl overflow-hidden bg-white shadow-xs border border-emerald-950/10 transition-transform group-hover:scale-105">
+            <Image
+              src="/logo.png"
+              alt="Zenith Energy Enzymes Logo"
+              fill
+              priority
+              className="object-contain p-0.5"
+            />
           </div>
           <div className="flex flex-col">
             <span className="text-xl font-black tracking-tight text-[#003d29] leading-none">
-              Zenith<span className="text-emerald-600">Enzymes</span>
+              ZèE <span className="text-emerald-600">Enzymes</span>
             </span>
-            <span className="text-[10px] font-semibold text-slate-400 tracking-wider uppercase mt-0.5">
-              Bio-Organic Technology
+            <span className="text-[10px] font-bold text-slate-500 tracking-wider uppercase mt-0.5">
+              Agriculture Powered by Nature
             </span>
           </div>
         </Link>
@@ -307,8 +314,15 @@ export function Navbar() {
               <div>
                 <SheetHeader className="mb-6">
                   <SheetTitle className="text-left font-black text-xl text-[#003d29] flex items-center gap-2">
-                    <Sprout className="size-6 text-emerald-600" />
-                    Zenith Enzymes
+                    <div className="relative size-8 rounded-lg overflow-hidden shrink-0 border border-emerald-950/10">
+                      <Image
+                        src="/logo.png"
+                        alt="Zenith Energy Enzymes"
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                    ZèE Enzymes
                   </SheetTitle>
                 </SheetHeader>
 

@@ -16,12 +16,10 @@ export function FilterBar() {
 
   const categories = [
     { label: "All Products", value: "all" },
+    { label: "Turnkey Planting Kits", value: "planting-kits" },
     { label: "Organic Liquid Fertilizer", value: "organic-liquid-fertilizer" },
-    { label: "Animal Supplements", value: "organic-animal-supplements" },
-    { label: "Crop Protection", value: "crop-protection" },
-    { label: "Oilfield Remediation", value: "industrial-remediation" },
-    { label: "Wellness Nutrition", value: "wellness-supplements" },
-    { label: "Pet Care", value: "pet-care" },
+    { label: "Animal Feed & Supplements", value: "organic-animal-supplements" },
+    { label: "Crop & Weed Protection", value: "crop-protection" },
   ];
 
   const sortOptions = [
@@ -48,7 +46,7 @@ export function FilterBar() {
               <ChevronDown className="size-3.5 opacity-60" />
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-56 p-1.5 rounded-xl">
+          <DropdownMenuContent align="start" className="w-60 p-1.5 rounded-xl">
             {categories.map((c) => (
               <DropdownMenuItem
                 key={c.value}
@@ -69,25 +67,22 @@ export function FilterBar() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 bg-white hover:border-[#003d29] hover:bg-slate-50 transition-colors shadow-2xs">
-              <span>Division</span>
+              <span>Program</span>
               <ChevronDown className="size-3.5 opacity-60" />
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-48 p-1.5 rounded-xl">
+          <DropdownMenuContent align="start" className="w-56 p-1.5 rounded-xl">
             <DropdownMenuItem onClick={() => setSelectedCategory("all")} className="cursor-pointer text-xs">
-              All Divisions
+              All Programs
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => setSelectedCategory("organic-liquid-fertilizer")} className="cursor-pointer text-xs">
               Enzymes Agro
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setSelectedCategory("industrial-remediation")} className="cursor-pointer text-xs">
-              Enzymes EnviroTech
+            <DropdownMenuItem onClick={() => setSelectedCategory("planting-kits")} className="cursor-pointer text-xs">
+              Turnkey Wealth Kits
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setSelectedCategory("wellness-supplements")} className="cursor-pointer text-xs">
-              Enzymes Nutrition
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setSelectedCategory("pet-care")} className="cursor-pointer text-xs">
-              Enzymes Personal Care
+            <DropdownMenuItem onClick={() => setSelectedCategory("organic-animal-supplements")} className="cursor-pointer text-xs">
+              Livestock & Poultry
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

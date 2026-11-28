@@ -42,9 +42,11 @@ export const PROGRAMS_DATA: ProgramItem[] = [
       { label: "Soil Microbial Boost", value: "3.8x Speed" },
     ],
     featuredProducts: [
+      { name: "Coconut Wealth Kit", slug: "coconut-wealth-kit" },
+      { name: "AG Zyme Home Gardening Kit", slug: "ag-zyme-home-gardening-kit" },
       { name: "Agric Zyme 3x", slug: "agric-zyme-3x" },
       { name: "AG-Zyme", slug: "ag-zyme" },
-      { name: "Pesti Zyme", slug: "pesti-zyme" },
+      { name: "Evergreen Zyme", slug: "evergreen-zyme" },
       { name: "Poultry Zyme", slug: "poultry-zyme" },
     ],
   },
