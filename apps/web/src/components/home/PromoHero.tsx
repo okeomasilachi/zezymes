@@ -1,32 +1,50 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
-import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
-  Sparkles,
   CheckCircle2,
-  Phone,
-  ShieldCheck,
-  TrendingUp,
-  Sprout,
-  TreePine,
+  Phone
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import Link from "next/link";
 
 export function PromoHero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.play().catch(() => {
+              // Autoplay failed or was blocked by browser
+            });
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <section className="container mx-auto px-4 pt-6 pb-6 space-y-6">
       {/* 1. Main Flagship Hero: AG ZYME Home Gardening Kit & Agriculture Powered by Nature */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#FBF0E4] via-[#F6E7D5] to-[#EFE0CB] border border-amber-200/60 p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row items-center justify-between gap-8 min-h-[440px] shadow-sm">
         {/* Left Copy */}
         <div className="max-w-xl z-10 space-y-4 text-center lg:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-800/10 text-[#003d29] text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="size-3.5 text-emerald-700" />
-            <span>ZèE ENZYMES · Agriculture Powered by Nature</span>
-          </div>
-
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.1]">
             Grow Your Own Food. <span className="text-[#003d29]">Eat Fresh.</span> Live Healthy.
           </h1>
@@ -81,7 +99,7 @@ export function PromoHero() {
 
         {/* Right Product Visual */}
         <div className="relative w-full lg:w-1/2 flex items-center justify-center lg:justify-end">
-          <div className="relative w-80 h-96 sm:w-96 sm:h-[420px] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/80 bg-white group">
+          <div className="relative w-80 h-96 sm:w-96 sm:h-[420px] rounded-2xl overflow-hidden group">
             <Image
               src="/images/products/ag-zyme.jpeg"
               alt="AG Zyme Organic Home Gardening Kit"
@@ -104,11 +122,7 @@ export function PromoHero() {
         {/* Left Column: Coconut Wealth Kit Spotlight */}
         <div className="lg:col-span-7 rounded-3xl bg-gradient-to-r from-[#003d29] to-[#044e36] text-white p-8 sm:p-10 flex flex-col justify-between shadow-md">
           <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider">
-              <TrendingUp className="size-3.5" />
-              <span>Build Generational Wealth · Est. 2003</span>
-            </div>
-
+      
             <h2 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
               Create a Lifetime of Wealth with the <span className="text-amber-300">Coconut Wealth Kit!</span>
             </h2>
@@ -163,10 +177,12 @@ export function PromoHero() {
         <div className="lg:col-span-5 rounded-3xl overflow-hidden bg-slate-900 border border-slate-200 shadow-md flex flex-col justify-between">
           <div className="relative w-full aspect-video bg-black flex items-center justify-center">
             <video
-              controls
+              ref={videoRef}
+              controls={false}
               playsInline
+              muted
+              loop
               preload="metadata"
-              poster="/images/products/evergreen-zyme.jpeg"
               className="w-full h-full object-cover"
             >
               <source src="/videos/zezymes-agro.mp4" type="video/mp4" />

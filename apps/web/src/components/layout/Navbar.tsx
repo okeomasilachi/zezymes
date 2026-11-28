@@ -1,28 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import {
-  Search,
-  ShoppingCart,
-  User as UserIcon,
-  Heart,
-  ChevronDown,
-  Menu,
-  Sprout,
-  LogOut,
-  ShieldCheck,
-  Package,
-  Leaf,
-  Fuel,
-  HeartPulse,
-  Sparkles,
-  ArrowRight,
-} from "lucide-react";
-import { useStore } from "@/context/store-context";
-import { useSession, signOut } from "@/lib/auth-client";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,8 +9,29 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { useStore } from "@/context/store-context";
+import { signOut, useSession } from "@/lib/auth-client";
+import {
+  ArrowRight,
+  ChevronDown,
+  Fuel,
+  Heart,
+  HeartPulse,
+  Leaf,
+  LogOut,
+  Menu,
+  Package,
+  Search,
+  ShieldCheck,
+  ShoppingCart,
+  Sparkles,
+  User as UserIcon
+} from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import React, { useState } from "react";
 
 export function Navbar() {
   const router = useRouter();
@@ -53,7 +52,7 @@ export function Navbar() {
       <div className="container mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-          <div className="relative size-11 rounded-xl overflow-hidden bg-white shadow-xs border border-emerald-950/10 transition-transform group-hover:scale-105">
+          <div className="relative size-11 rounded-xl overflow-hidden bg-white transition-transform group-hover:scale-105">
             <Image
               src="/logo.png"
               alt="Zenith Energy Enzymes Logo"
@@ -61,14 +60,6 @@ export function Navbar() {
               priority
               className="object-contain p-0.5"
             />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-xl font-black tracking-tight text-[#003d29] leading-none">
-              ZèE <span className="text-emerald-600">Enzymes</span>
-            </span>
-            <span className="text-[10px] font-bold text-slate-500 tracking-wider uppercase mt-0.5">
-              Agriculture Powered by Nature
-            </span>
           </div>
         </Link>
 
@@ -322,7 +313,7 @@ export function Navbar() {
                         className="object-contain"
                       />
                     </div>
-                    ZèE Enzymes
+
                   </SheetTitle>
                 </SheetHeader>
 
