@@ -28,7 +28,7 @@ export const PROGRAMS_DATA: ProgramItem[] = [
     headline: "Bio-Catalytic Soil Conditioning & 35-50% Crop Yield Acceleration",
     description:
       "Engineered for modern commercial agriculture, organic farming, and livestock. Zenith Agro enzymes stimulate microbial mycorrhizal networks, accelerate cellular nutrient uptake, and naturally deter pests without toxic chemical run-off.",
-    graphic: "/images/programs/agro-program.svg",
+    graphic: "/images/programs/agro-program.jpg",
     accentColor: "from-emerald-600 to-teal-500",
     glowColor: "rgba(16, 185, 129, 0.25)",
     iconType: "leaf",
@@ -59,7 +59,7 @@ export const PROGRAMS_DATA: ProgramItem[] = [
     headline: "Rapid Hydrocarbon Decomposition & Oilfield Bioremediation",
     description:
       "Bio-catalytic enzymes specifically formulated to break down heavy crude oil spills, petroleum sludge, and toxic industrial effluents into harmless organic water and carbon dioxide, restoring aquatic and land ecosystems safely.",
-    graphic: "/images/programs/envirotech-program.svg",
+    graphic: "/images/programs/envirotech-program.jpg",
     accentColor: "from-sky-600 to-cyan-500",
     glowColor: "rgba(14, 165, 233, 0.25)",
     iconType: "fuel",
@@ -86,7 +86,7 @@ export const PROGRAMS_DATA: ProgramItem[] = [
     headline: "Cellular Longevity, Mitochondrial ATP & CoQ10 Antioxidant Defense",
     description:
       "Targeted bio-molecular nutrition leveraging pure Co-Enzyme Q10 and synergistic enzyme catalysts to support cellular bio-energetics, cardiovascular elasticity, and oxidative protection against premature cellular aging.",
-    graphic: "/images/programs/nutrition-program.svg",
+    graphic: "/images/programs/nutrition-program.jpg",
     accentColor: "from-rose-600 to-pink-500",
     glowColor: "rgba(244, 63, 94, 0.25)",
     iconType: "heart",
@@ -112,7 +112,7 @@ export const PROGRAMS_DATA: ProgramItem[] = [
     headline: "Non-Toxic Enzymatic Odor Removal & Hypoallergenic Grooming",
     description:
       "Advanced plant-derived enzyme conditioning solutions for companion animals and gentle household hygiene. Completely neutralizes organic odors at the cellular source and protects sensitive skin without caustic sulfates or synthetic fragrances.",
-    graphic: "/images/programs/personal-care-program.svg",
+    graphic: "/images/programs/personal-care-program.jpg",
     accentColor: "from-purple-600 to-fuchsia-500",
     glowColor: "rgba(168, 85, 247, 0.25)",
     iconType: "sparkles",

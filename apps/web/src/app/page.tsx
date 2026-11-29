@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, Plus, Minus, Star, Twitter, Linkedin, Instagram, Facebook } from "lucide-react";
@@ -85,8 +85,8 @@ const FEATURES = [
     title: "Proprietary Bio-Catalytic Formulations",
     description:
       "Engineered over two decades of dedicated biotechnology research, our enzyme complexes accelerate natural biochemical reactions in soil, plant tissue, and biological ecosystems, replacing aggressive synthetic chemicals with pure organic efficacy.",
-    image: "/myagropadi/svg/farmMgt.svg",
-    alt: "Zenith Enzyme biological research and catalytic formulations",
+    image: "/images/features/bio-catalytic-lab.jpg",
+    alt: "Zenith Energy Enzymes biochemist examining organic bio-catalytic formulations in laboratory",
     ctaText: "Explore our science",
     ctaHref: "/about",
   },
@@ -95,8 +95,8 @@ const FEATURES = [
     title: "Field Technical Training & Global Advisory",
     description:
       "We provide commercial farm operators, industrial handlers, and corporate stakeholders with direct technical support, custom dosing regimens, and comprehensive training to ensure measurable, high-ROI outcomes.",
-    image: "/myagropadi/svg/feature2.svg",
-    alt: "Agricultural and environmental technical field advisory",
+    image: "/images/features/field-advisory.jpg",
+    alt: "Zenith agronomist advising commercial farm manager on crop nutrition in Nigeria",
     ctaText: "Partner with us",
     ctaHref: "/contact",
   },
@@ -105,8 +105,8 @@ const FEATURES = [
     title: "Commercial Distribution & Turnkey Kits",
     description:
       "From high-volume industrial consignments of Agric Zyme 3x and EnviroTech to turnkey home wealth kits, our robust pan-African supply chain guarantees seamless procurement and doorstep delivery across continents.",
-    image: "/myagropadi/svg/marketplace.svg",
-    alt: "Zenith Energy Enzymes product store and bulk procurement",
+    image: "/images/features/commercial-distribution.jpg",
+    alt: "Zenith Energy Enzymes agro-biotech distribution warehouse with palletized enzyme drums",
     ctaText: "View catalog",
     ctaHref: "/shop",
   },
@@ -202,6 +202,72 @@ const TESTIMONIALS = [
 
 export default function HomePage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const showcaseVideoRef = useRef<HTMLVideoElement | null>(null);
+  const volumeFadeRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const video = showcaseVideoRef.current;
+    if (!video) return;
+
+    const clearFade = () => {
+      if (volumeFadeRef.current !== null) {
+        window.clearInterval(volumeFadeRef.current);
+        volumeFadeRef.current = null;
+      }
+    };
+
+    const fadeVolumeIn = (target = 0.65, durationMs = 1800) => {
+      clearFade();
+      video.volume = 0.05;
+      const steps = 24;
+      const stepTime = durationMs / steps;
+      const delta = (target - video.volume) / steps;
+      let currentStep = 0;
+
+      volumeFadeRef.current = window.setInterval(() => {
+        currentStep += 1;
+        const nextVol = Math.min(target, video.volume + delta);
+        video.volume = nextVol;
+        if (currentStep >= steps || nextVol >= target) {
+          video.volume = target;
+          clearFade();
+        }
+      }, stepTime);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+
+        if (entry.isIntersecting) {
+          video.muted = false;
+          video.volume = 0.05;
+          video
+            .play()
+            .then(() => {
+              fadeVolumeIn(0.65, 1800);
+            })
+            .catch(() => {
+              // Browser blocked unmuted autoplay before first user interaction; fall back to muted playback
+              video.muted = true;
+              video.play().catch(() => {});
+            });
+        } else {
+          clearFade();
+          video.pause();
+        }
+      },
+      { threshold: 0.45 }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      clearFade();
+      observer.disconnect();
+    };
+  }, []);
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -446,12 +512,12 @@ export default function HomePage() {
               key={idx}
               className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center"
             >
-              <div className="relative h-[320px] sm:h-[420px] w-full overflow-hidden rounded-2xl border border-gray-200 shadow-card bg-white p-4">
+              <div className="relative h-[320px] sm:h-[420px] w-full overflow-hidden rounded-2xl border border-gray-200 shadow-card bg-white">
                 <Image
                   src={f.image}
                   alt={f.alt}
                   fill
-                  className="object-contain p-2"
+                  className="object-cover object-center transition-transform duration-500 hover:scale-105"
                 />
               </div>
 
@@ -524,85 +590,79 @@ export default function HomePage() {
       </section>
 
       {/* ==========================================================
-          SECTION 6 — EMPOWERMENT & RESEARCH INITIATIVES
+          SECTION 6 — PRODUCT SHOWCASE VIDEO (Portrait Video + Copy)
       ========================================================== */}
       <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 md:py-20 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-8 mb-8">
           <div>
             <div className="mb-8 flex items-center gap-2">
               <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#1E73BE]" />
-              <span className="text-xl text-black font-medium">Capacity &amp; Education</span>
+              <span className="text-xl text-black font-medium">Product Showcase</span>
             </div>
             <h2 className="font-display max-w-[600px] text-balance text-4xl font-bold leading-[1.1] tracking-tight text-black md:text-5xl lg:text-[56px]">
-              Empowering the Next Generation of Bio-Agronomists
+              See Zenith Bio-Enzymes in Action
             </h2>
           </div>
 
           <p className="max-w-[500px] text-base leading-relaxed text-[#444444] md:text-xl lg:mt-14">
-            We bridge commercial innovation with human capital development, offering educational scholarships, specialized academic partnerships, and hands-on bio-agricultural mentorship.
+            Watch how our organic bio-catalytic formulations transform soil vitality, accelerate crop and livestock performance, and replace harsh synthetic chemicals across Africa.
           </p>
         </div>
 
         <div className="mb-12 h-px w-full bg-[#e5e7eb]" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-          <div className="flex flex-col space-y-6">
-            <h3 className="mb-2 max-w-[460px] text-2xl font-medium leading-tight text-black md:text-3xl lg:text-[34px]">
-              Academic Partnerships &amp; Youth Sponsorship
-            </h3>
-
-            <p className="max-w-[480px] text-base leading-relaxed text-[#444444]">
-              Through strategic institutional alliances with leading universities and research institutes, Zenith Energy Enzymes sponsors dedicated students in sustainable agricultural biotechnology and environmental engineering.
-            </p>
-
-            <div className="space-y-4 py-2">
-              <div className="flex items-center gap-3">
-                <div className="w-5 h-5 rounded-full border-2 border-black flex items-center justify-center text-[10px]">
-                  ⏰
-                </div>
-                <span className="text-base text-gray-800">
-                  <span className="text-gray-500">Duration</span> : Multi-Year Academic Support
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="w-5 h-5 rounded-full border-2 border-black flex items-center justify-center text-[10px]">
-                  🎓
-                </div>
-                <span className="text-base text-gray-800">
-                  <span className="text-gray-500">Focus Areas</span> : Agricultural Bio-Sciences &amp; Ecology
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="w-5 h-5 rounded-full border-2 border-black flex items-center justify-center text-[10px]">
-                  🏛️
-                </div>
-                <span className="text-base text-gray-800">
-                  <span className="text-gray-500">Institutional Alliances</span> : Academic &amp; Research Centers
-                </span>
-              </div>
-            </div>
-
-            <div>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-3 border-2 border-[#1E73BE] text-[#1E73BE] text-base font-medium pl-6 pr-2 py-2 rounded-xl hover:bg-[#1E73BE] hover:text-white transition-colors cursor-pointer"
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          {/* Left Column: Portrait Video Placeholder (swap src when ready) */}
+          <div className="flex justify-center lg:justify-start">
+            <div className="relative w-full max-w-[380px] aspect-[9/16] rounded-[32px] overflow-hidden border border-gray-200 bg-slate-950 shadow-card">
+              <video
+                ref={showcaseVideoRef}
+                controls
+                playsInline
+                poster="/images/products/agric-zyme-3x.jpeg"
+                className="h-full w-full object-cover"
               >
-                <span>Partner with our initiative</span>
-                <span className="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-100 text-[#1E73BE]">
-                  <ArrowUp className="w-5 h-5 rotate-45" />
-                </span>
-              </Link>
+                {/* Replace /videos/product-showcase.mp4 with your downloaded portrait video */}
+                <source src="/videos/product-showcase.mp4" type="video/mp4" />
+                <source src="/videos/zezymes-agro.mp4" type="video/mp4" />
+              </video>
             </div>
           </div>
 
-          <div className="relative flex justify-center lg:justify-end">
-            <Image
-              src="/myagropadi/svg/scholarshipImage.svg"
-              alt="Graduate in academic attire representing agricultural research and scholarship excellence"
-              width={500}
-              height={500}
-              className="relative z-10 h-auto w-full max-w-[520px] rounded-[32px] border border-gray-200 object-cover shadow-card"
-            />
+          {/* Right Column: Product Story & Key Highlights */}
+          <div className="flex flex-col space-y-6">
+            <h3 className="mb-2 max-w-[480px] text-2xl font-medium leading-tight text-black md:text-3xl lg:text-[34px]">
+              Pure Organic Catalysis Built for Real-World Results
+            </h3>
+
+            <p className="max-w-[520px] text-base leading-relaxed text-[#444444]">
+              Every bottle of Zenith Energy Enzymes delivers concentrated biological catalysts engineered to unlock soil nutrients, strengthen plant immunity, boost livestock feed conversion, and remediate industrial waste safely.
+            </p>
+
+            <div className="space-y-4 py-2">
+              <div className="flex items-start gap-3">
+                <span className="mt-2 inline-block h-2 w-2 rounded-full bg-[#1E73BE] shrink-0" />
+                <span className="text-base text-gray-800">
+                  <span className="font-semibold text-black">Higher Yields, Zero Toxins:</span> 35%–50% productivity gains with 100% biodegradable organic formulas.
+                </span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="mt-2 inline-block h-2 w-2 rounded-full bg-[#1E73BE] shrink-0" />
+                <span className="text-base text-gray-800">
+                  <span className="font-semibold text-black">Multi-Sector Efficacy:</span> Formulated for crop farming, poultry, aquaculture, and oilfield bioremediation.
+                </span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="mt-2 inline-block h-2 w-2 rounded-full bg-[#1E73BE] shrink-0" />
+                <span className="text-base text-gray-800">
+                  <span className="font-semibold text-black">Export-Grade Standards:</span> Residue-free harvests ready for local, UK, and European markets.
+                </span>
+              </div>
+            </div>
+
+            <div className="pt-2">
+              <AgropadiButton text="Explore Our Products" href="/shop" />
+            </div>
           </div>
         </div>
       </section>
@@ -630,11 +690,11 @@ export default function HomePage() {
 
         <div className="mx-auto w-[90%] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-card">
           <Image
-            src="/myagropadi/svg/dashboard.svg"
-            alt="Zenith Energy Enzymes digital distribution and operations portal"
-            width={1000}
-            height={1000}
-            className="mx-auto h-auto w-full"
+            src="/images/features/mobile-order-tracking.jpg"
+            alt="Agribusiness manager tracking live product deliveries on a smartphone map"
+            width={1400}
+            height={788}
+            className="mx-auto h-auto w-full object-cover"
           />
         </div>
       </section>

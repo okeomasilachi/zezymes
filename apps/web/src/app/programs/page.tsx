@@ -70,18 +70,16 @@ export default function ProgramsPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   {/* Visual Graphic Column */}
                   <div
-                    className={`lg:col-span-6 relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900/5 p-3 border border-slate-100 ${
+                    className={`lg:col-span-6 relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-900/5 border border-slate-100 ${
                       isEven ? "lg:order-2" : ""
                     }`}
                   >
-                    <div className="relative w-full h-full rounded-xl overflow-hidden">
-                      <Image
-                        src={prog.graphic}
-                        alt={prog.name}
-                        fill
-                        className="object-contain"
-                      />
-                    </div>
+                    <Image
+                      src={prog.graphic}
+                      alt={prog.name}
+                      fill
+                      className="object-cover object-center transition-transform duration-500 hover:scale-105"
+                    />
                   </div>
 
                   {/* Narrative Information Column */}

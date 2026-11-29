@@ -39,6 +39,8 @@ export function Navbar() {
   const { data: session } = useSession();
   const [searchInput, setSearchInput] = useState("");
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,22 +67,37 @@ export function Navbar() {
 
         {/* Desktop Navigation Links */}
         <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
-          {/* Categories Dropdown (Click & Hover responsive) */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className="flex items-center gap-1.5 hover:text-[#1E73BE] transition-colors py-1 outline-none cursor-pointer group"
-              >
-                <span>Categories</span>
-                <ChevronDown className="size-4 opacity-60 group-hover:rotate-180 transition-transform duration-200" />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="start"
-              sideOffset={8}
-              className="w-72 p-2 rounded-2xl border border-slate-200/80 shadow-2xl bg-white z-[9999]"
+          {/* Categories Dropdown (Hover + Click responsive) */}
+          <div
+            onMouseEnter={() => setIsCategoriesOpen(true)}
+            onMouseLeave={() => setIsCategoriesOpen(false)}
+            className="relative"
+          >
+            <DropdownMenu
+              open={isCategoriesOpen}
+              onOpenChange={setIsCategoriesOpen}
+              modal={false}
             >
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  className="flex items-center gap-1.5 hover:text-[#1E73BE] transition-colors py-1 outline-none cursor-pointer group"
+                >
+                  <span>Categories</span>
+                  <ChevronDown
+                    className={`size-4 opacity-60 transition-transform duration-200 ${
+                      isCategoriesOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="start"
+                sideOffset={6}
+                onMouseEnter={() => setIsCategoriesOpen(true)}
+                onMouseLeave={() => setIsCategoriesOpen(false)}
+                className="w-72 p-2 rounded-2xl border border-slate-200/80 shadow-2xl bg-white z-[9999]"
+              >
               <DropdownMenuLabel className="text-[10px] uppercase text-slate-400 font-bold tracking-wider px-3 py-1.5">
                 Our Programs
               </DropdownMenuLabel>
@@ -170,12 +187,10 @@ export function Navbar() {
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
+          </div>
 
-          <Link href="/shop?filter=deals" className="hover:text-[#1E73BE] transition-colors">
-            Deals
-          </Link>
-          <Link href="/shop?sort=newest" className="hover:text-[#1E73BE] transition-colors">
-            What&apos;s New
+          <Link href="/shop" className="hover:text-[#1E73BE] transition-colors">
+            Products
           </Link>
           <Link href="/programs" className="hover:text-[#1E73BE] transition-colors">
             Programs
@@ -221,21 +236,43 @@ export function Navbar() {
             )}
           </Link>
 
-          {/* Account Trigger */}
+          {/* Account Trigger (Hover + Click responsive) */}
           {session ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button className="flex items-center gap-1.5 py-1.5 px-3 rounded-full hover:bg-slate-100 text-slate-800 text-sm font-semibold transition-colors">
-                  <div className="size-7 rounded-full bg-[#1E73BE] text-white flex items-center justify-center text-xs font-bold">
-                    {session.user.name.charAt(0).toUpperCase()}
-                  </div>
-                  <span className="hidden md:inline max-w-[90px] truncate">
-                    {session.user.name}
-                  </span>
-                  <ChevronDown className="size-3.5 opacity-60" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 p-2 rounded-xl">
+            <div
+              onMouseEnter={() => setIsAccountOpen(true)}
+              onMouseLeave={() => setIsAccountOpen(false)}
+              className="relative"
+            >
+              <DropdownMenu
+                open={isAccountOpen}
+                onOpenChange={setIsAccountOpen}
+                modal={false}
+              >
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    className="flex items-center gap-1.5 py-1.5 px-3 rounded-full hover:bg-slate-100 text-slate-800 text-sm font-semibold transition-colors cursor-pointer"
+                  >
+                    <div className="size-7 rounded-full bg-[#1E73BE] text-white flex items-center justify-center text-xs font-bold">
+                      {session.user.name.charAt(0).toUpperCase()}
+                    </div>
+                    <span className="hidden md:inline max-w-[90px] truncate">
+                      {session.user.name}
+                    </span>
+                    <ChevronDown
+                      className={`size-3.5 opacity-60 transition-transform duration-200 ${
+                        isAccountOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="end"
+                  sideOffset={6}
+                  onMouseEnter={() => setIsAccountOpen(true)}
+                  onMouseLeave={() => setIsAccountOpen(false)}
+                  className="w-56 p-2 rounded-xl z-[9999] bg-white"
+                >
                 <DropdownMenuLabel className="font-medium text-xs text-slate-400">
                   Signed in as <br />
                   <span className="font-bold text-slate-800 text-sm">
@@ -271,10 +308,12 @@ export function Navbar() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            </div>
           ) : (
             <button
+              type="button"
               onClick={() => setIsAuthModalOpen(true)}
-              className="flex items-center gap-1.5 py-1.5 px-3 rounded-full hover:bg-slate-100 text-slate-700 text-sm font-semibold transition-colors"
+              className="flex items-center gap-1.5 py-1.5 px-3 rounded-full hover:bg-slate-100 text-slate-700 text-sm font-semibold transition-colors cursor-pointer"
             >
               <UserIcon className="size-5" />
               <span className="hidden md:inline">Account</span>
@@ -283,8 +322,9 @@ export function Navbar() {
 
           {/* Cart Trigger */}
           <button
+            type="button"
             onClick={() => setIsCartOpen(true)}
-            className="flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-slate-50 border border-slate-200 hover:border-[#1E73BE] hover:bg-emerald-50/40 text-slate-800 text-sm font-bold transition-all relative active:scale-[0.97]"
+            className="flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-slate-50 border border-slate-200 hover:border-[#1E73BE] hover:bg-emerald-50/40 text-slate-800 text-sm font-bold transition-all relative active:scale-[0.97] cursor-pointer"
           >
             <div className="relative">
               <ShoppingCart className="size-5 text-[#1E73BE]" />

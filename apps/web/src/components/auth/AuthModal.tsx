@@ -68,7 +68,7 @@ export function AuthModal() {
 
   return (
     <Dialog open={isAuthModalOpen} onOpenChange={setIsAuthModalOpen}>
-      <DialogContent className="sm:max-w-md p-6 rounded-2xl">
+      <DialogContent className="sm:max-w-md p-6 rounded-2xl bg-white z-[9999]">
         <DialogHeader className="text-center sm:text-center pb-2">
           <div className="size-12 rounded-full bg-[#1E73BE] text-white flex items-center justify-center mx-auto mb-2">
             <Sprout className="size-7 text-emerald-300" />

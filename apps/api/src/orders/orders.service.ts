@@ -1,8 +1,24 @@
 import { Injectable, BadRequestException, NotFoundException } from "@nestjs/common";
-import { prisma } from "@zenith/database";
+import { PrismaClient } from "@prisma/client";
+import { AuditService } from "../security/audit.service";
+
+const prisma = new PrismaClient();
+
+export const ORDER_STATUS_TRANSITIONS: Record<string, string[]> = {
+  PENDING_PAYMENT: ["PAID", "CANCELLED"],
+  PAID: ["PROCESSING", "CANCELLED"],
+  PROCESSING: ["SHIPPED", "READY_FOR_DISPATCH", "CANCELLED"],
+  READY_FOR_DISPATCH: ["SHIPPED", "OUT_FOR_DELIVERY", "CANCELLED"],
+  SHIPPED: ["OUT_FOR_DELIVERY", "DELIVERED"],
+  OUT_FOR_DELIVERY: ["DELIVERED"],
+  DELIVERED: [],
+  CANCELLED: [],
+};
 
 @Injectable()
 export class OrdersService {
+  constructor(private readonly audit: AuditService) {}
+
   async createOrder(data: {
     userId?: string;
     customerName: string;
@@ -34,11 +50,20 @@ export class OrdersService {
       throw new BadRequestException("Valid delivery address and state are required.");
     }
 
-    // 1. Calculate prices securely on server
+    // 1. Validate products, stock, and calculate server-authoritative prices
     let subtotal = 0;
-    const orderItemsData: any[] = [];
+    const orderItemsData: Array<{
+      productId: string;
+      variantId: string | null;
+      productName: string;
+      variantName: string | null;
+      unitPrice: number;
+      quantity: number;
+      totalPrice: number;
+    }> = [];
 
     for (const item of data.items) {
+      const qty = Math.max(1, Math.floor(Number(item.quantity || 1)));
       const product = await prisma.product.findUnique({
         where: { id: item.productId },
         include: { variants: true },
@@ -49,26 +74,34 @@ export class OrdersService {
       }
 
       let unitPrice = product.basePrice;
-      let variantName: string | undefined = undefined;
+      let variantName: string | null = null;
+      let availableStock = product.stockQuantity;
 
       if (item.variantId) {
         const variant = product.variants.find((v) => v.id === item.variantId);
         if (variant) {
           unitPrice = variant.price;
           variantName = variant.name;
+          availableStock = variant.stockQuantity;
         }
       }
 
-      const itemTotal = unitPrice * item.quantity;
+      if (availableStock < qty) {
+        throw new BadRequestException(
+          `Insufficient stock for ${product.name}. Available: ${availableStock}.`,
+        );
+      }
+
+      const itemTotal = unitPrice * qty;
       subtotal += itemTotal;
 
       orderItemsData.push({
         productId: product.id,
         variantId: item.variantId || null,
         productName: product.name,
-        variantName: variantName || null,
+        variantName,
         unitPrice,
-        quantity: item.quantity,
+        quantity: qty,
         totalPrice: itemTotal,
       });
     }
@@ -80,39 +113,45 @@ export class OrdersService {
         where: { code: data.couponCode.toUpperCase() },
       });
 
-      if (coupon && coupon.isActive && (!coupon.expiresAt || coupon.expiresAt > new Date())) {
-        if (subtotal >= coupon.minOrderValue) {
-          if (coupon.discountType === "PERCENTAGE") {
-            discountAmount = (subtotal * coupon.discountValue) / 100;
-          } else {
-            discountAmount = coupon.discountValue;
-          }
-          await prisma.coupon.update({
-            where: { id: coupon.id },
-            data: { usedCount: { increment: 1 } },
-          });
-        }
+      if (
+        coupon &&
+        coupon.isActive &&
+        coupon.usedCount < coupon.maxUses &&
+        (!coupon.expiresAt || coupon.expiresAt > new Date()) &&
+        subtotal >= coupon.minOrderValue
+      ) {
+        discountAmount =
+          coupon.discountType === "PERCENTAGE"
+            ? (subtotal * coupon.discountValue) / 100
+            : coupon.discountValue;
+
+        await prisma.coupon.update({
+          where: { id: coupon.id },
+          data: { usedCount: { increment: 1 } },
+        });
       }
     }
 
-    // 3. Delivery Fee Calculation (Server-authoritative)
-    const isAbuja = data.shippingAddress.state.toLowerCase().includes("abuja") || data.shippingAddress.state.toLowerCase().includes("fct");
-    let deliveryFee = 3500; // Standard Nigerian courier
-    if (isAbuja) {
+    // 3. Server-authoritative delivery fee
+    const isAbuja =
+      data.shippingAddress.state.toLowerCase().includes("abuja") ||
+      data.shippingAddress.state.toLowerCase().includes("fct");
+    let deliveryFee = 3500;
+    if (data.deliveryMethod === "PICKUP") {
+      deliveryFee = 0;
+    } else if (isAbuja) {
       deliveryFee = subtotal >= 30000 ? 0 : 2000;
     } else if (data.deliveryMethod === "EXPRESS") {
       deliveryFee = 6500;
     } else if (subtotal >= 50000) {
-      deliveryFee = 0; // Free delivery threshold
+      deliveryFee = 0;
     }
 
     const totalAmount = Math.max(0, subtotal - discountAmount + deliveryFee);
-
-    // 4. Generate unique order number (e.g. ZE-2024-XXXX)
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
     const orderNumber = `ZE-${Date.now().toString().slice(-4)}${randomSuffix}`;
 
-    return prisma.order.create({
+    const order = await prisma.order.create({
       data: {
         orderNumber,
         userId: data.userId || null,
@@ -128,14 +167,30 @@ export class OrdersService {
         discountAmount,
         totalAmount,
         notes: data.notes,
-        items: {
-          create: orderItemsData,
+        items: { create: orderItemsData },
+        events: {
+          create: {
+            status: "PENDING_PAYMENT",
+            note: "Order created and awaiting payment.",
+            actorId: data.userId || null,
+          },
         },
       },
       include: {
         items: true,
+        events: { orderBy: { createdAt: "asc" } },
       },
     });
+
+    await this.audit.log({
+      userId: data.userId || null,
+      action: "ORDER_CREATED",
+      entity: "Order",
+      entityId: order.id,
+      details: { orderNumber: order.orderNumber, totalAmount },
+    });
+
+    return order;
   }
 
   async trackOrder(orderNumber: string, identifier?: string) {
@@ -143,6 +198,7 @@ export class OrdersService {
       where: { orderNumber },
       include: {
         items: true,
+        events: { orderBy: { createdAt: "asc" } },
       },
     });
 
@@ -155,7 +211,9 @@ export class OrdersService {
       const matchesEmail = order.guestEmail?.toLowerCase() === cleanIdent;
       const matchesPhone = order.customerPhone.includes(cleanIdent);
       if (!matchesEmail && !matchesPhone) {
-        throw new BadRequestException("Verification failed: email or phone does not match this order.");
+        throw new BadRequestException(
+          "Verification failed: email or phone does not match this order.",
+        );
       }
     }
 
@@ -167,6 +225,7 @@ export class OrdersService {
     }
 
     return {
+      id: order.id,
       orderNumber: order.orderNumber,
       status: order.status,
       paymentStatus: order.paymentStatus,
@@ -175,12 +234,13 @@ export class OrdersService {
       trackingNumber: order.trackingNumber,
       createdAt: order.createdAt,
       items: order.items,
+      events: order.events,
       shippingAddress: parsedAddress,
     };
   }
 
   async getAllOrders(status?: string) {
-    const where: any = {};
+    const where: Record<string, unknown> = {};
     if (status) where.status = status;
 
     return prisma.order.findMany({
@@ -189,17 +249,58 @@ export class OrdersService {
       include: {
         items: true,
         payments: true,
+        events: { orderBy: { createdAt: "asc" } },
       },
     });
   }
 
-  async updateOrderStatus(id: string, status: string, trackingNumber?: string) {
-    return prisma.order.update({
+  async updateOrderStatus(
+    id: string,
+    status: string,
+    trackingNumber?: string,
+    note?: string,
+    actorId?: string,
+  ) {
+    const existing = await prisma.order.findUnique({ where: { id } });
+    if (!existing) {
+      throw new NotFoundException(`Order ${id} not found.`);
+    }
+
+    const allowedNext = ORDER_STATUS_TRANSITIONS[existing.status] || [];
+    if (status !== existing.status && !allowedNext.includes(status)) {
+      throw new BadRequestException(
+        `Invalid status transition from ${existing.status} to ${status}. Allowed: ${allowedNext.join(", ") || "none"}.`,
+      );
+    }
+
+    const updated = await prisma.order.update({
       where: { id },
       data: {
         status,
         ...(trackingNumber ? { trackingNumber } : {}),
+        events: {
+          create: {
+            status,
+            note: note || `Order status updated to ${status}.`,
+            actorId: actorId || null,
+          },
+        },
+      },
+      include: {
+        items: true,
+        payments: true,
+        events: { orderBy: { createdAt: "asc" } },
       },
     });
+
+    await this.audit.log({
+      userId: actorId || null,
+      action: "ORDER_STATUS_UPDATED",
+      entity: "Order",
+      entityId: id,
+      details: { from: existing.status, to: status, trackingNumber },
+    });
+
+    return updated;
   }
 }

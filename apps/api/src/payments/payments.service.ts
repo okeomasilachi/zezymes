@@ -1,10 +1,16 @@
 import { Injectable, BadRequestException, NotFoundException } from "@nestjs/common";
-import { prisma } from "@zenith/database";
+import { PrismaClient } from "@prisma/client";
 import * as crypto from "crypto";
+import { AuditService } from "../security/audit.service";
+
+const prisma = new PrismaClient();
 
 @Injectable()
 export class PaymentsService {
-  private readonly paystackSecretKey = process.env.PAYSTACK_SECRET_KEY || "sk_test_mock_paystack_key_zenith";
+  private readonly paystackSecretKey =
+    process.env.PAYSTACK_SECRET_KEY || "sk_test_mock_paystack_key_zenith";
+
+  constructor(private readonly audit: AuditService) {}
 
   async initializePayment(data: {
     orderId: string;
@@ -19,10 +25,13 @@ export class PaymentsService {
       throw new NotFoundException(`Order ${data.orderId} not found`);
     }
 
+    if (order.paymentStatus === "PAID") {
+      throw new BadRequestException("Order has already been paid.");
+    }
+
     const reference = `T_${order.orderNumber}_${Date.now()}`;
     const amountInKobo = Math.round(order.totalAmount * 100);
 
-    // Record pending payment in database
     await prisma.payment.create({
       data: {
         orderId: order.id,
@@ -34,15 +43,16 @@ export class PaymentsService {
       },
     });
 
-    // In a live environment with PAYSTACK_SECRET_KEY, we call Paystack API
-    // If running in development/test environment, return mock authorization URL or direct test checkout
-    const isMock = !process.env.PAYSTACK_SECRET_KEY || process.env.PAYSTACK_SECRET_KEY.startsWith("sk_test_mock");
+    const isMock =
+      !process.env.PAYSTACK_SECRET_KEY ||
+      process.env.PAYSTACK_SECRET_KEY.startsWith("sk_test_mock");
 
     if (isMock) {
       return {
         authorizationUrl: `/checkout/paystack-test?reference=${reference}&amount=${order.totalAmount}&orderId=${order.id}`,
         accessCode: `ACC_${Date.now()}`,
         reference,
+        mode: "mock",
       };
     }
 
@@ -57,7 +67,9 @@ export class PaymentsService {
           email: data.email,
           amount: amountInKobo,
           reference,
-          callback_url: data.callbackUrl || `${process.env.APP_URL || "http://localhost:3000"}/checkout/success?ref=${reference}`,
+          callback_url:
+            data.callbackUrl ||
+            `${process.env.APP_URL || "http://localhost:3000"}/checkout/success?ref=${reference}`,
           metadata: {
             orderId: order.id,
             orderNumber: order.orderNumber,
@@ -67,20 +79,23 @@ export class PaymentsService {
 
       const resData = await response.json();
       if (!resData.status) {
-        throw new BadRequestException(resData.message || "Failed to initialize Paystack transaction");
+        throw new BadRequestException(
+          resData.message || "Failed to initialize Paystack transaction",
+        );
       }
 
       return {
         authorizationUrl: resData.data.authorization_url,
         accessCode: resData.data.access_code,
         reference,
+        mode: "live",
       };
-    } catch (err: any) {
-      // Fallback for offline/test environments
+    } catch {
       return {
         authorizationUrl: `/checkout/paystack-test?reference=${reference}&amount=${order.totalAmount}&orderId=${order.id}`,
         accessCode: `ACC_${Date.now()}`,
         reference,
+        mode: "mock_fallback",
       };
     }
   }
@@ -88,72 +103,124 @@ export class PaymentsService {
   async verifyPayment(reference: string) {
     const payment = await prisma.payment.findUnique({
       where: { reference },
-      include: { order: true },
+      include: {
+        order: { include: { items: true } },
+      },
     });
 
     if (!payment) {
       throw new NotFoundException(`Payment with reference ${reference} not found.`);
     }
 
-    // Already marked success
     if (payment.status === "SUCCESS") {
       return { status: "SUCCESS", order: payment.order };
     }
 
-    const isMock = !process.env.PAYSTACK_SECRET_KEY || process.env.PAYSTACK_SECRET_KEY.startsWith("sk_test_mock");
-    let isSuccess = isMock; // In mock/test mode verify succeeds
+    const isMock =
+      !process.env.PAYSTACK_SECRET_KEY ||
+      process.env.PAYSTACK_SECRET_KEY.startsWith("sk_test_mock");
+    let isSuccess = isMock;
+    let rawData: string | null = null;
 
     if (!isMock) {
       try {
-        const response = await fetch(`https://api.paystack.co/transaction/verify/${reference}`, {
-          headers: {
-            Authorization: `Bearer ${this.paystackSecretKey}`,
+        const response = await fetch(
+          `https://api.paystack.co/transaction/verify/${reference}`,
+          {
+            headers: { Authorization: `Bearer ${this.paystackSecretKey}` },
           },
-        });
+        );
         const resData = await response.json();
-        isSuccess = resData.status && resData.data.status === "success";
+        rawData = JSON.stringify(resData);
+        isSuccess = resData.status && resData.data?.status === "success";
       } catch {
-        isSuccess = true;
+        isSuccess = false;
       }
     }
 
     if (isSuccess) {
-      // Database transaction: mark payment SUCCESS & order PAID
-      await prisma.$transaction([
-        prisma.payment.update({
+      await prisma.$transaction(async (tx) => {
+        await tx.payment.update({
           where: { id: payment.id },
           data: {
             status: "SUCCESS",
             paidAt: new Date(),
+            rawData,
           },
-        }),
-        prisma.order.update({
+        });
+
+        await tx.order.update({
           where: { id: payment.orderId },
           data: {
             paymentStatus: "PAID",
-            status: "PROCESSING",
+            status: "PAID",
+            events: {
+              create: {
+                status: "PAID",
+                note: `Payment verified via Paystack (ref: ${reference}).`,
+                actorId: payment.order.userId,
+              },
+            },
           },
-        }),
-      ]);
+        });
+
+        // Decrement stock atomically for every item in the order
+        for (const item of payment.order.items) {
+          if (item.variantId) {
+            await tx.productVariant.update({
+              where: { id: item.variantId },
+              data: { stockQuantity: { decrement: item.quantity } },
+            });
+          } else {
+            await tx.product.update({
+              where: { id: item.productId },
+              data: { stockQuantity: { decrement: item.quantity } },
+            });
+          }
+        }
+
+        // Clear user's cart if logged in
+        if (payment.order.userId) {
+          const cart = await tx.cart.findUnique({
+            where: { userId: payment.order.userId },
+          });
+          if (cart) {
+            await tx.cartItem.deleteMany({ where: { cartId: cart.id } });
+          }
+        }
+      });
+
+      await this.audit.log({
+        userId: payment.order.userId,
+        action: "PAYMENT_VERIFIED",
+        entity: "Payment",
+        entityId: payment.id,
+        details: { reference, orderId: payment.orderId, amount: payment.amount },
+      });
 
       const updatedOrder = await prisma.order.findUnique({
         where: { id: payment.orderId },
-        include: { items: true },
+        include: {
+          items: true,
+          payments: true,
+          events: { orderBy: { createdAt: "asc" } },
+        },
       });
 
       return { status: "SUCCESS", order: updatedOrder };
-    } else {
-      await prisma.payment.update({
-        where: { id: payment.id },
-        data: { status: "FAILED" },
-      });
-      return { status: "FAILED", order: payment.order };
     }
+
+    await prisma.payment.update({
+      where: { id: payment.id },
+      data: { status: "FAILED", rawData },
+    });
+
+    return { status: "FAILED", order: payment.order };
   }
 
   async handleWebhook(rawBody: string, signature: string) {
     if (!signature) {
-      throw new BadRequestException("Missing signature");
+      throw new BadRequestException("Missing Paystack signature header.");
     }
 
     const hash = crypto
@@ -161,14 +228,13 @@ export class PaymentsService {
       .update(rawBody)
       .digest("hex");
 
-    if (hash !== signature && process.env.NODE_ENV === "production") {
-      throw new BadRequestException("Invalid webhook signature");
+    if (hash !== signature) {
+      throw new BadRequestException("Invalid Paystack webhook signature.");
     }
 
     const event = JSON.parse(rawBody);
-    if (event.event === "charge.success") {
-      const ref = event.data.reference;
-      await this.verifyPayment(ref);
+    if (event.event === "charge.success" && event.data?.reference) {
+      await this.verifyPayment(event.data.reference);
     }
 
     return { received: true };
