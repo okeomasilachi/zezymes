@@ -104,9 +104,8 @@ export function ProgramHeroCarousel() {
         return (
           <div
             key={slide.id}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out pointer-events-none ${
-              isActive ? "opacity-100 z-0 scale-100" : "opacity-0 -z-10 scale-105"
-            }`}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out pointer-events-none ${isActive ? "opacity-100 z-0 scale-100" : "opacity-0 -z-10 scale-105"
+              }`}
             style={{ transitionProperty: "opacity, transform", transitionDuration: "1000ms" }}
           >
             <Image
@@ -117,8 +116,8 @@ export function ProgramHeroCarousel() {
               className="object-cover object-center"
             />
             {/* Cinematic dark gradients for high text contrast without visual noise */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/95 to-black/35" />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/25 to-black/35" />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/15 to-transparent" />
           </div>
         );
       })}
@@ -199,11 +198,10 @@ export function ProgramHeroCarousel() {
                   setCurrentIndex(idx);
                 }}
                 aria-label={`Go to slide ${idx + 1}`}
-                className={`h-2 rounded-full transition-all duration-500 cursor-pointer ${
-                  idx === currentIndex
+                className={`h-2 rounded-full transition-all duration-500 cursor-pointer ${idx === currentIndex
                     ? "w-10 sm:w-14 bg-[#1E73BE]"
                     : "w-4 sm:w-6 bg-white/30 hover:bg-white/60"
-                }`}
+                  }`}
               />
             ))}
           </div>
@@ -219,11 +217,10 @@ export function ProgramHeroCarousel() {
                     e.stopPropagation();
                     setCurrentIndex(idx);
                   }}
-                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                    idx === currentIndex
+                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${idx === currentIndex
                       ? "text-white font-bold bg-[#1E73BE]"
                       : "text-white/60 hover:text-white hover:bg-white/10"
-                  }`}
+                    }`}
                 >
                   {slide.name}
                 </button>
