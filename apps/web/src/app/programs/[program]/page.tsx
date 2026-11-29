@@ -44,7 +44,7 @@ export default async function ProgramDetailPage({ params }: Props) {
           <span>All Programs Overview</span>
         </Link>
 
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#003d29] via-[#022c22] to-[#011c16] text-white p-8 sm:p-12 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#1E73BE] via-[#022c22] to-[#011c16] text-white p-8 sm:p-12 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="max-w-xl space-y-4">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-white/10 px-3 py-1 rounded-full border border-white/15">
               Strategic Program
@@ -94,7 +94,7 @@ export default async function ProgramDetailPage({ params }: Props) {
             <p className="text-sm font-semibold text-slate-600">
               Custom formulations are being packaged for this program.
             </p>
-            <Button asChild className="bg-[#003d29] text-white text-xs">
+            <Button asChild className="bg-[#1E73BE] text-white text-xs">
               <Link href="/contact">Contact Our Specialists for Technical Quotes</Link>
             </Button>
           </div>

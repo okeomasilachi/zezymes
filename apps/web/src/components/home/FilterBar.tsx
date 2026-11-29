@@ -41,7 +41,7 @@ export function FilterBar() {
         {/* Category Pill Dropdown */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 bg-white hover:border-[#003d29] hover:bg-slate-50 transition-colors shadow-2xs">
+            <button className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 bg-white hover:border-[#1E73BE] hover:bg-slate-50 transition-colors shadow-2xs">
               <span>{currentCategoryLabel}</span>
               <ChevronDown className="size-3.5 opacity-60" />
             </button>
@@ -53,7 +53,7 @@ export function FilterBar() {
                 onClick={() => setSelectedCategory(c.value)}
                 className={`cursor-pointer text-xs py-2 px-3 rounded-lg ${
                   selectedCategory === c.value
-                    ? "bg-[#003d29] text-white font-bold"
+                    ? "bg-[#1E73BE] text-white font-bold"
                     : "text-slate-700"
                 }`}
               >
@@ -66,7 +66,7 @@ export function FilterBar() {
         {/* Division Filter */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 bg-white hover:border-[#003d29] hover:bg-slate-50 transition-colors shadow-2xs">
+            <button className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 bg-white hover:border-[#1E73BE] hover:bg-slate-50 transition-colors shadow-2xs">
               <span>Program</span>
               <ChevronDown className="size-3.5 opacity-60" />
             </button>
@@ -90,7 +90,7 @@ export function FilterBar() {
         {/* Reviews Filter */}
         <button
           onClick={() => setSelectedSort("rating")}
-          className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 bg-white hover:border-[#003d29] hover:bg-slate-50 transition-colors shadow-2xs"
+          className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 bg-white hover:border-[#1E73BE] hover:bg-slate-50 transition-colors shadow-2xs"
         >
           <span>5-Star Rated</span>
         </button>
@@ -116,7 +116,7 @@ export function FilterBar() {
       <div className="flex items-center gap-2">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 bg-white hover:border-[#003d29] hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-800 transition-colors shadow-2xs">
+            <button className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 bg-white hover:border-[#1E73BE] hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-800 transition-colors shadow-2xs">
               <SlidersHorizontal className="size-3.5 text-slate-400" />
               <span>{currentSortLabel}</span>
               <ChevronDown className="size-3.5 opacity-60" />
@@ -129,7 +129,7 @@ export function FilterBar() {
                 onClick={() => setSelectedSort(s.value)}
                 className={`cursor-pointer text-xs py-2 px-3 rounded-lg ${
                   selectedSort === s.value
-                    ? "bg-[#003d29] text-white font-bold"
+                    ? "bg-[#1E73BE] text-white font-bold"
                     : "text-slate-700"
                 }`}
               >

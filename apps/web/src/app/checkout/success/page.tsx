@@ -17,7 +17,7 @@ export default async function OrderSuccessPage({ searchParams }: Props) {
 
   return (
     <div className="container mx-auto px-4 py-16 max-w-xl text-center">
-      <div className="size-20 rounded-full bg-emerald-50 text-[#003d29] flex items-center justify-center mx-auto mb-6 shadow-sm border border-emerald-100">
+      <div className="size-20 rounded-full bg-emerald-50 text-[#1E73BE] flex items-center justify-center mx-auto mb-6 shadow-sm border border-emerald-100">
         <CheckCircle2 className="size-12 text-[#008450]" />
       </div>
 
@@ -42,7 +42,7 @@ export default async function OrderSuccessPage({ searchParams }: Props) {
         )}
         <div className="flex items-center justify-between text-xs">
           <span className="text-slate-500">Status</span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#1E73BE] font-bold">
             Processing
           </span>
         </div>
@@ -51,7 +51,7 @@ export default async function OrderSuccessPage({ searchParams }: Props) {
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
         <Button
           asChild
-          className="w-full sm:w-auto h-11 rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold text-xs"
+          className="w-full sm:w-auto h-11 rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold text-xs"
         >
           <Link href={`/track-order?orderNumber=${orderNumber}`} className="flex items-center gap-2">
             <Package className="size-4" />

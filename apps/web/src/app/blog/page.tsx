@@ -51,7 +51,7 @@ export default async function BlogIndexPage() {
   return (
     <div className="container mx-auto px-4 py-12 space-y-10 max-w-6xl">
       <div className="text-center max-w-2xl mx-auto space-y-2">
-        <span className="text-xs font-bold uppercase tracking-widest text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#1E73BE] bg-emerald-50 px-3 py-1 rounded-full">
           Knowledge Base & Research
         </span>
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
@@ -78,7 +78,7 @@ export default async function BlogIndexPage() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3">
-                    <span className="text-[10px] font-bold text-white bg-[#003d29]/90 px-2.5 py-1 rounded-full">
+                    <span className="text-[10px] font-bold text-white bg-[#1E73BE]/90 px-2.5 py-1 rounded-full">
                       {article.category}
                     </span>
                   </div>
@@ -90,7 +90,7 @@ export default async function BlogIndexPage() {
                   <Clock className="size-3.5" />
                   <span>{article.readingTime}</span>
                 </div>
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-[#003d29] transition-colors leading-snug">
+                <h3 className="text-base font-bold text-slate-900 group-hover:text-[#1E73BE] transition-colors leading-snug">
                   <Link href={`/blog/${article.slug}`}>{article.title}</Link>
                 </h3>
                 <p className="text-xs text-slate-500 line-clamp-3 leading-relaxed">
@@ -102,7 +102,7 @@ export default async function BlogIndexPage() {
             <div className="p-6 pt-0">
               <Link
                 href={`/blog/${article.slug}`}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#003d29] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E73BE] hover:underline"
               >
                 <span>Read Full Article</span>
                 <ArrowRight className="size-3.5" />

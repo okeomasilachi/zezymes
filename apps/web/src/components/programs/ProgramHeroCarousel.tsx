@@ -1,332 +1,258 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ArrowRight,
-  Leaf,
-  Fuel,
-  HeartPulse,
-  Sparkles,
-  CheckCircle2,
-  ChevronDown,
-  ShieldCheck,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { PROGRAMS_DATA, ProgramItem } from "@/lib/programs-data";
+import { ChevronLeft, ChevronRight, ArrowRight, ArrowUp } from "lucide-react";
 
-function getProgramIcon(iconType: ProgramItem["iconType"]) {
-  switch (iconType) {
-    case "leaf":
-      return Leaf;
-    case "fuel":
-      return Fuel;
-    case "heart":
-      return HeartPulse;
-    case "sparkles":
-      return Sparkles;
-    default:
-      return Leaf;
-  }
+export interface ProgramSlide {
+  id: string;
+  name: string;
+  tagline: string;
+  category: string;
+  description: string;
+  image: string;
+  ctaText: string;
+  ctaLink: string;
+  secondaryCtaText: string;
+  secondaryCtaLink: string;
+  highlights: string[];
 }
+
+export const PROGRAM_SLIDES: ProgramSlide[] = [
+  {
+    id: "agro",
+    name: "Enzymes Agro",
+    category: "Agricultural Biotechnology",
+    tagline: "High-Yield Bio-Catalytic Crop Nutrition",
+    description: "Bio-organic liquid fertilizers, mycorrhizal stimulants, and natural pest repellents engineered to multiply crop and livestock yields by 35%–50% without toxic chemicals.",
+    image: "/images/hero-carousel/agro.jpg",
+    ctaText: "Explore Agro Solutions",
+    ctaLink: "/shop?division=agro",
+    secondaryCtaText: "Agro Specifications",
+    secondaryCtaLink: "/programs/agro",
+    highlights: ["+35%–50% Crop Yield Acceleration", "100% Organic & Chemical-Free", "Zero Toxic Soil Residue"],
+  },
+  {
+    id: "envirotech",
+    name: "Enzymes EnviroTech",
+    category: "Industrial & Environmental Bioremediation",
+    tagline: "Eco-Friendly Hydrocarbon & Sludge Decomposition",
+    description: "Proprietary bio-enzymatic complexes breaking down crude oil spills, petrochemical sludge, and heavy industrial effluents into benign organic water and carbon dioxide.",
+    image: "/images/hero-carousel/envirotech.jpg",
+    ctaText: "Explore EnviroTech",
+    ctaLink: "/programs/envirotech",
+    secondaryCtaText: "Technical Protocols",
+    secondaryCtaLink: "/contact",
+    highlights: ["Natural Hydrocarbon Digestion", "Non-Pathogenic & Safe for Aquatics", "Industrial & Oilfield Certified"],
+  },
+  {
+    id: "nutrition",
+    name: "Enzymes Nutrition",
+    category: "Cellular Nutrition & Human Longevity",
+    tagline: "Mitochondrial Bio-ATP & Cellular Vitality",
+    description: "Pure Co-Enzyme Q10 and synergistic bio-catalysts engineered to optimize cardiovascular vitality, enhance mitochondrial bio-energetics, and neutralize oxidative stress.",
+    image: "/images/hero-carousel/nutrition.jpg",
+    ctaText: "Explore Nutrition Range",
+    ctaLink: "/programs/nutrition",
+    secondaryCtaText: "Cellular Bio-Protocols",
+    secondaryCtaLink: "/shop",
+    highlights: ["High-Bioavailability CoQ10", "Mitochondrial ATP Catalyst", "Deep Antioxidant Defense"],
+  },
+  {
+    id: "personal-care",
+    name: "Enzymes Personal-Care",
+    category: "Hypoallergenic Dermal & Pet Hygiene",
+    tagline: "Plant-Derived Odor Elimination & Gentle Biocare",
+    description: "Gentle plant-derived enzymatic formulas that neutralize stubborn organic odors at their molecular root, providing soothing, chemical-free care for companion animals and homes.",
+    image: "/images/hero-carousel/personal-care.jpg",
+    ctaText: "Explore Personal-Care",
+    ctaLink: "/programs/personal-care",
+    secondaryCtaText: "Care Specifications",
+    secondaryCtaLink: "/contact",
+    highlights: ["Complete Odor Neutralization", "Hypoallergenic Formulations", "Zero Caustic Detergents"],
+  },
+];
 
 export function ProgramHeroCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const currentProgram = PROGRAMS_DATA[currentIndex];
-  const IconComponent = getProgramIcon(currentProgram.iconType);
+  const nextSlide = useCallback(() => {
+    setCurrentIndex((prev) => (prev + 1) % PROGRAM_SLIDES.length);
+  }, []);
 
-  const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % PROGRAMS_DATA.length);
-  };
+  const prevSlide = useCallback(() => {
+    setCurrentIndex((prev) => (prev - 1 + PROGRAM_SLIDES.length) % PROGRAM_SLIDES.length);
+  }, []);
 
-  const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + PROGRAMS_DATA.length) % PROGRAMS_DATA.length);
-  };
-
-  const goToSlide = (index: number) => {
-    setCurrentIndex(index);
-  };
-
-  // Autoplay setup with pause on hover
+  // Robust auto-scroll timer that triggers every 5 seconds
   useEffect(() => {
-    if (!isPaused) {
-      timerRef.current = setInterval(() => {
-        nextSlide();
-      }, 7000);
-    }
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [currentIndex, isPaused]);
+    const timer = setInterval(() => {
+      nextSlide();
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, [nextSlide]);
+
+  const currentSlide = PROGRAM_SLIDES[currentIndex];
 
   return (
-    <section
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full min-h-[calc(100dvh-104px)] lg:min-h-[calc(100vh-104px)] flex flex-col justify-between bg-gradient-to-b from-[#003d29] via-[#022c22] to-[#011c16] text-white overflow-hidden py-4 sm:py-6 px-4"
-    >
-      {/* Dynamic Ambient Background Glow based on current program */}
-      <div
-        className="absolute top-1/3 -right-32 w-96 h-96 rounded-full blur-3xl pointer-events-none transition-all duration-1000 opacity-60"
-        style={{ backgroundColor: currentProgram.glowColor }}
-      />
-      <div
-        className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full blur-3xl pointer-events-none transition-all duration-1000 opacity-40"
-        style={{ backgroundColor: currentProgram.glowColor }}
-      />
-
-      {/* Top Header Section inside Hero: Program Switcher Tabs */}
-      <div className="container mx-auto relative z-10 pt-2">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
-          <div className="flex items-center gap-2">
-            <span className="flex h-2.5 w-2.5 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-            </span>
-            <span className="text-[11px] font-bold tracking-widest uppercase text-emerald-300">
-              Zenith Energy Strategic Programs
-            </span>
-          </div>
-
-          {/* Quick Tabs to Switch Slide */}
-          <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
-            {PROGRAMS_DATA.map((prog, index) => {
-              const TabIcon = getProgramIcon(prog.iconType);
-              const isActive = index === currentIndex;
-              return (
-                <button
-                  key={prog.id}
-                  onClick={() => goToSlide(index)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-300 ${
-                    isActive
-                      ? "bg-white text-[#003d29] shadow-md font-bold scale-105"
-                      : "bg-white/10 text-white/80 hover:bg-white/20 hover:text-white"
-                  }`}
-                >
-                  <TabIcon className="size-3.5" />
-                  <span>{prog.shortName}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Center Carousel Main Content Area */}
-      <div className="container mx-auto relative z-10 my-auto py-4 sm:py-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column: Narrative, Badges, Metrics, and CTAs */}
-          <div className="lg:col-span-6 space-y-4 sm:space-y-6">
-            {/* Slide Index Badge */}
-            <div className="flex items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-emerald-300 border border-white/15 backdrop-blur-md">
-                <IconComponent className="size-3.5" />
-                <span>{currentProgram.badge}</span>
-              </span>
-              <span className="text-xs font-mono text-white/50 tracking-widest">
-                0{currentIndex + 1} / 0{PROGRAMS_DATA.length}
-              </span>
-            </div>
-
-            {/* Main Program Headline */}
-            <div className="space-y-2">
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-                {currentProgram.name}
-              </h1>
-              <h2 className="text-sm sm:text-base font-semibold text-emerald-300/90 leading-snug">
-                {currentProgram.headline}
-              </h2>
-            </div>
-
-            {/* Program Narrative Description */}
-            <p className="text-xs sm:text-sm text-slate-200/90 leading-relaxed max-w-xl">
-              {currentProgram.description}
-            </p>
-
-            {/* Key Performance Metrics Bar */}
-            <div className="grid grid-cols-3 gap-3 pt-1">
-              {currentProgram.metrics.map((metric, i) => (
-                <div
-                  key={i}
-                  className="bg-white/5 border border-white/10 rounded-xl p-2.5 backdrop-blur-sm"
-                >
-                  <div className="text-[10px] font-medium text-emerald-300 uppercase tracking-wider">
-                    {metric.label}
-                  </div>
-                  <div className="text-xs sm:text-sm font-extrabold text-white mt-0.5 truncate">
-                    {metric.value}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Featured Products Quick Links */}
-            <div className="space-y-1.5">
-              <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
-                Key Solutions In This Program:
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {currentProgram.featuredProducts.map((prod) => (
-                  <Link
-                    key={prod.slug}
-                    href={`/products/${prod.slug}`}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-200 bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg border border-white/10 transition-colors"
-                  >
-                    <span>{prod.name}</span>
-                    <ArrowRight className="size-2.5 opacity-70" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            {/* Program CTA Buttons (Primary & Secondary) */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Button
-                asChild
-                size="lg"
-                className="rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm h-11 px-7 shadow-lg shadow-emerald-500/20 transition-all hover:scale-105"
-              >
-                <Link href={currentProgram.primaryCtaLink} className="flex items-center gap-2">
-                  <span>{currentProgram.primaryCtaText}</span>
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="rounded-full bg-white/10 hover:bg-white/20 text-white border-white/20 font-bold text-xs sm:text-sm h-11 px-6 backdrop-blur-md transition-all hover:border-white/40"
-              >
-                <Link href={currentProgram.secondaryCtaLink}>
-                  <span>{currentProgram.secondaryCtaText}</span>
-                </Link>
-              </Button>
-            </div>
-          </div>
-
-          {/* Right Column: High-Resolution Graphic Artwork with Glow Frame */}
-          <div className="lg:col-span-6 relative flex items-center justify-center">
-            {/* Visual Graphic Card */}
-            <div className="relative w-full aspect-[4/3] max-w-lg lg:max-w-none rounded-3xl overflow-hidden border border-white/15 bg-slate-900/40 shadow-2xl backdrop-blur-xl p-2 group">
-              <div className="relative w-full h-full rounded-2xl overflow-hidden">
-                <Image
-                  src={currentProgram.graphic}
-                  alt={currentProgram.name}
-                  fill
-                  priority
-                  className="object-contain transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              </div>
-
-              {/* Floating Bottom Card Banner */}
-              <div className="absolute bottom-4 left-4 right-4 bg-slate-950/80 backdrop-blur-md rounded-xl p-3 border border-white/10 flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="size-4 text-emerald-400 shrink-0" />
-                  <span className="font-semibold text-white/90 truncate">
-                    Commercial &amp; Enterprise Formulations
-                  </span>
-                </div>
-                <Link
-                  href={currentProgram.primaryCtaLink}
-                  className="text-emerald-300 font-bold hover:text-white flex items-center gap-1 text-[11px] shrink-0"
-                >
-                  <span>Order Program</span>
-                  <ArrowRight className="size-3" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Slide Navigation Arrows on desktop */}
-            <div className="absolute -left-4 top-1/2 -translate-y-1/2 hidden xl:flex">
-              <button
-                onClick={prevSlide}
-                aria-label="Previous Program"
-                className="size-11 rounded-full bg-white/10 hover:bg-white text-white hover:text-slate-900 border border-white/20 flex items-center justify-center transition-all backdrop-blur-md shadow-lg"
-              >
-                <ChevronLeft className="size-5" />
-              </button>
-            </div>
-            <div className="absolute -right-4 top-1/2 -translate-y-1/2 hidden xl:flex">
-              <button
-                onClick={nextSlide}
-                aria-label="Next Program"
-                className="size-11 rounded-full bg-white/10 hover:bg-white text-white hover:text-slate-900 border border-white/20 flex items-center justify-center transition-all backdrop-blur-md shadow-lg"
-              >
-                <ChevronRight className="size-5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Hero Bar: Progress, Indicators & Down-Arrow */}
-      <div className="container mx-auto relative z-10 pb-2">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-white/10">
-          {/* Slide dots and Prev/Next mobile arrows */}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={prevSlide}
-              aria-label="Previous Program"
-              className="size-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
-            >
-              <ChevronLeft className="size-4" />
-            </button>
-
-            <div className="flex items-center gap-2">
-              {PROGRAMS_DATA.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => goToSlide(idx)}
-                  aria-label={`Go to slide ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    idx === currentIndex
-                      ? "w-8 bg-emerald-400"
-                      : "w-2 bg-white/30 hover:bg-white/60"
-                  }`}
-                />
-              ))}
-            </div>
-
-            <button
-              onClick={nextSlide}
-              aria-label="Next Program"
-              className="size-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
-            >
-              <ChevronRight className="size-4" />
-            </button>
-          </div>
-
-          {/* Quick Value Metrics */}
-          <div className="hidden md:flex items-center gap-6 text-[11px] text-slate-300">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="size-3.5 text-emerald-400" />
-              <span>Est. 2003 • 20+ Years Biological R&amp;D</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="size-3.5 text-emerald-400" />
-              <span>Zero Synthetic Chemicals</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="size-3.5 text-emerald-400" />
-              <span>Certified Sustainable</span>
-            </span>
-          </div>
-
-          {/* Scroll Down Hint */}
-          <a
-            href="#program-details"
-            className="flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-white transition-colors animate-bounce"
+    <section className="relative w-full h-[calc(100vh-80px)] min-h-[600px] max-h-[920px] overflow-hidden flex items-end justify-start bg-slate-950">
+      {/* Background Images with smooth cross-fade animation */}
+      {PROGRAM_SLIDES.map((slide, idx) => {
+        const isActive = idx === currentIndex;
+        return (
+          <div
+            key={slide.id}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out pointer-events-none ${
+              isActive ? "opacity-100 z-0 scale-100" : "opacity-0 -z-10 scale-105"
+            }`}
+            style={{ transitionProperty: "opacity, transform", transitionDuration: "1000ms" }}
           >
-            <span>Explore Details</span>
-            <ChevronDown className="size-4" />
-          </a>
+            <Image
+              src={slide.image}
+              alt={slide.name}
+              fill
+              priority={idx === 0}
+              className="object-cover object-center"
+            />
+            {/* Cinematic dark gradients for high text contrast without visual noise */}
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/95 to-black/35" />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-transparent" />
+          </div>
+        );
+      })}
+
+      {/* Main Content Overlay */}
+      <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 pt-24 flex flex-col justify-end h-full">
+        <div key={currentSlide.id} className="max-w-2xl space-y-4 sm:space-y-5 animate-fade-in-up">
+          {/* Category indicator (clean typography, zero decorative pill badge) */}
+          <div className="flex items-center gap-3">
+            <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#DAEE9A]">
+              {currentSlide.category}
+            </span>
+            <span className="w-1 h-1 rounded-full bg-white/40" />
+            <span className="text-xs font-mono text-white/70">
+              0{currentIndex + 1} / 0{PROGRAM_SLIDES.length}
+            </span>
+          </div>
+
+          {/* Heading */}
+          <h1 className="font-display text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-tight text-white leading-[1.08]">
+            {currentSlide.name}
+          </h1>
+
+          {/* Clean Sub-tagline */}
+          <p className="text-lg sm:text-xl font-medium text-white/95">
+            {currentSlide.tagline}
+          </p>
+
+          {/* Concise Narrative */}
+          <p className="text-sm sm:text-base text-white/80 leading-relaxed font-normal max-w-xl">
+            {currentSlide.description}
+          </p>
+
+          {/* Minimal Key Highlights */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm text-white/90">
+            {currentSlide.highlights.map((h, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1E73BE]" />
+                <span>{h}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Action CTAs */}
+          <div className="flex flex-wrap items-center gap-4 pt-4">
+            <Link
+              href={currentSlide.ctaLink}
+              className="group py-3.5 sm:py-4 pl-6 pr-3 flex items-center justify-center gap-3 bg-[#1E73BE] hover:bg-[#185ea0] text-white rounded-xl transition-all duration-300 shadow-lg text-sm sm:text-base font-semibold cursor-pointer"
+            >
+              <span className="text-[#DAEE9A] group-hover:text-white transition-colors">
+                {currentSlide.ctaText}
+              </span>
+              <span className="p-2 bg-[#DAEE9A] group-hover:bg-white rounded-lg flex items-center justify-center transition-colors">
+                <ArrowUp className="w-4 h-4 text-[#1E73BE] rotate-45 group-hover:rotate-90 transition-all duration-300" />
+              </span>
+            </Link>
+
+            <Link
+              href={currentSlide.secondaryCtaLink}
+              className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm font-semibold transition-colors px-4 py-3 rounded-xl border border-white/20 hover:border-white/50 backdrop-blur-sm cursor-pointer"
+            >
+              <span>{currentSlide.secondaryCtaText}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Carousel Bottom Controls & Indicators */}
+        <div className="mt-8 sm:mt-10 pt-4 border-t border-white/10 flex items-center justify-between relative z-30">
+          {/* Slide Indicator Bars */}
+          <div className="flex items-center gap-2">
+            {PROGRAM_SLIDES.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setCurrentIndex(idx);
+                }}
+                aria-label={`Go to slide ${idx + 1}`}
+                className={`h-2 rounded-full transition-all duration-500 cursor-pointer ${
+                  idx === currentIndex
+                    ? "w-10 sm:w-14 bg-[#1E73BE]"
+                    : "w-4 sm:w-6 bg-white/30 hover:bg-white/60"
+                }`}
+              />
+            ))}
+          </div>
+
+          {/* Slide Selector Names & Arrows */}
+          <div className="flex items-center gap-3">
+            <div className="hidden md:flex items-center gap-2 mr-2">
+              {PROGRAM_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setCurrentIndex(idx);
+                  }}
+                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                    idx === currentIndex
+                      ? "text-white font-bold bg-[#1E73BE]"
+                      : "text-white/60 hover:text-white hover:bg-white/10"
+                  }`}
+                >
+                  {slide.name}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                prevSlide();
+              }}
+              aria-label="Previous slide"
+              className="size-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+            >
+              <ChevronLeft className="size-5" />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                nextSlide();
+              }}
+              aria-label="Next slide"
+              className="size-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+            >
+              <ChevronRight className="size-5" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

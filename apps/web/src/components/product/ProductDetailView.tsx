@@ -139,7 +139,7 @@ export function ProductDetailView({ product, relatedProducts }: { product: any; 
                   onClick={() => setSelectedImageIndex(idx)}
                   className={`relative size-20 rounded-2xl overflow-hidden bg-[#F8F9FA] border-2 transition-all shrink-0 p-1 ${
                     selectedImageIndex === idx
-                      ? "border-[#003d29] shadow-sm scale-102"
+                      ? "border-[#1E73BE] shadow-sm scale-102"
                       : "border-slate-200/80 hover:border-slate-300 opacity-70 hover:opacity-100"
                   }`}
                 >
@@ -215,7 +215,7 @@ export function ProductDetailView({ product, relatedProducts }: { product: any; 
                       onClick={() => setSelectedVariant(v)}
                       className={`px-4 py-2 rounded-full text-xs font-bold transition-all border flex items-center gap-2 ${
                         isSelected
-                          ? "border-[#003d29] bg-[#003d29] text-white shadow-xs"
+                          ? "border-[#1E73BE] bg-[#1E73BE] text-white shadow-xs"
                           : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
                       }`}
                     >
@@ -266,14 +266,14 @@ export function ProductDetailView({ product, relatedProducts }: { product: any; 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <Button
               onClick={handleBuyNow}
-              className="h-12 rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold text-sm shadow-md active:scale-[0.98] transition-transform"
+              className="h-12 rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold text-sm shadow-md active:scale-[0.98] transition-transform"
             >
               Buy Now
             </Button>
             <Button
               onClick={() => addToCart(product, selectedVariant, quantity)}
               variant="outline"
-              className="h-12 rounded-full border-2 border-[#003d29] text-[#003d29] hover:bg-emerald-50/50 font-bold text-sm active:scale-[0.98] transition-transform"
+              className="h-12 rounded-full border-2 border-[#1E73BE] text-[#1E73BE] hover:bg-emerald-50/50 font-bold text-sm active:scale-[0.98] transition-transform"
             >
               Add to Cart
             </Button>
@@ -327,11 +327,11 @@ export function ProductDetailView({ product, relatedProducts }: { product: any; 
 
             {product.packageContents && product.packageContents.length > 0 && (
               <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-100 space-y-2">
-                <h4 className="font-bold text-[#003d29] text-sm">Package Contents</h4>
+                <h4 className="font-bold text-[#1E73BE] text-sm">Package Contents</h4>
                 <ul className="space-y-1.5">
                   {product.packageContents.map((item: string, idx: number) => (
                     <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-800">
-                      <span className="text-emerald-700 font-bold shrink-0">✓</span>
+                      <span className="text-[#1E73BE] font-bold shrink-0">✓</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -381,7 +381,7 @@ export function ProductDetailView({ product, relatedProducts }: { product: any; 
             
             {product.howToUse && (
               <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-100 space-y-1">
-                <p className="font-bold text-[#003d29]">Step-by-Step Instructions:</p>
+                <p className="font-bold text-[#1E73BE]">Step-by-Step Instructions:</p>
                 <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">{product.howToUse}</p>
               </div>
             )}
@@ -430,7 +430,7 @@ export function ProductDetailView({ product, relatedProducts }: { product: any; 
               <ul className="space-y-2.5">
                 {product.benefits.map((b: string, i: number) => (
                   <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                    <span className="size-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
+                    <span className="size-5 rounded-full bg-emerald-100 text-[#1E73BE] font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
                       ✓
                     </span>
                     <span>{b}</span>

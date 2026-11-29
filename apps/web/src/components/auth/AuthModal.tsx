@@ -70,10 +70,10 @@ export function AuthModal() {
     <Dialog open={isAuthModalOpen} onOpenChange={setIsAuthModalOpen}>
       <DialogContent className="sm:max-w-md p-6 rounded-2xl">
         <DialogHeader className="text-center sm:text-center pb-2">
-          <div className="size-12 rounded-full bg-[#003d29] text-white flex items-center justify-center mx-auto mb-2">
+          <div className="size-12 rounded-full bg-[#1E73BE] text-white flex items-center justify-center mx-auto mb-2">
             <Sprout className="size-7 text-emerald-300" />
           </div>
-          <DialogTitle className="text-2xl font-black text-[#003d29]">
+          <DialogTitle className="text-2xl font-black text-[#1E73BE]">
             Zenith Energy Enzymes
           </DialogTitle>
           <DialogDescription className="text-xs text-slate-500">
@@ -120,7 +120,7 @@ export function AuthModal() {
                       e.preventDefault();
                       toast.info("Password reset instructions sent if email exists.");
                     }}
-                    className="text-xs text-emerald-800 hover:underline"
+                    className="text-xs text-[#1E73BE] hover:underline"
                   >
                     Forgot password?
                   </a>
@@ -139,7 +139,7 @@ export function AuthModal() {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-11 rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold"
+                className="w-full h-11 rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold"
               >
                 {isLoading ? "Signing in..." : "Sign In to Zenith"}
               </Button>
@@ -191,7 +191,7 @@ export function AuthModal() {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-11 rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold"
+                className="w-full h-11 rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold"
               >
                 {isLoading ? "Creating Account..." : "Create Account"}
               </Button>

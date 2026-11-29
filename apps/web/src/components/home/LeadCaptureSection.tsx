@@ -61,7 +61,7 @@ export function LeadCaptureSection() {
 
   return (
     <section className="container mx-auto px-4 py-16">
-      <div className="relative overflow-hidden rounded-3xl bg-[#003d29] text-white p-8 sm:p-12 lg:p-16 shadow-xl">
+      <div className="relative overflow-hidden rounded-3xl bg-[#1E73BE] text-white p-8 sm:p-12 lg:p-16 shadow-xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Description */}
           <div className="lg:col-span-6 space-y-6">
@@ -201,7 +201,7 @@ export function LeadCaptureSection() {
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full h-11 rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold text-sm shadow-md"
+                    className="w-full h-11 rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold text-sm shadow-md"
                   >
                     {isSubmitting ? "Submitting Inquiry..." : "Submit Inquiry"}
                   </Button>

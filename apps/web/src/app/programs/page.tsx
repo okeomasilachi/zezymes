@@ -45,7 +45,7 @@ export default function ProgramsPage() {
       {/* 2. Detailed Program Deep-Dive Architecture Section */}
       <section id="program-details" className="container mx-auto px-4 py-16 sm:py-24 space-y-16">
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#003d29] bg-emerald-100/70 px-3.5 py-1.5 rounded-full">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#1E73BE] bg-emerald-100/70 px-3.5 py-1.5 rounded-full">
             Strategic Operating Units
           </span>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
@@ -86,7 +86,7 @@ export default function ProgramsPage() {
 
                   {/* Narrative Information Column */}
                   <div className={`lg:col-span-6 space-y-5 ${isEven ? "lg:order-1" : ""}`}>
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#003d29]/10 text-[#003d29]">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#1E73BE]/10 text-[#1E73BE]">
                       <Icon className="size-3.5" />
                       <span>{prog.badge}</span>
                     </div>
@@ -95,7 +95,7 @@ export default function ProgramsPage() {
                       {prog.name}
                     </h3>
 
-                    <h4 className="text-sm sm:text-base font-semibold text-emerald-800">
+                    <h4 className="text-sm sm:text-base font-semibold text-[#1E73BE]">
                       {prog.headline}
                     </h4>
 
@@ -113,7 +113,7 @@ export default function ProgramsPage() {
                           <div className="text-[10px] text-slate-500 font-medium uppercase tracking-wider">
                             {m.label}
                           </div>
-                          <div className="text-xs sm:text-sm font-extrabold text-[#003d29] mt-0.5">
+                          <div className="text-xs sm:text-sm font-extrabold text-[#1E73BE] mt-0.5">
                             {m.value}
                           </div>
                         </div>
@@ -124,7 +124,7 @@ export default function ProgramsPage() {
                     <div className="flex flex-wrap items-center gap-3 pt-3">
                       <Button
                         asChild
-                        className="rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold text-xs h-10 px-6"
+                        className="rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold text-xs h-10 px-6"
                       >
                         <Link href={prog.primaryCtaLink} className="flex items-center gap-2">
                           <span>{prog.primaryCtaText}</span>
@@ -152,7 +152,7 @@ export default function ProgramsPage() {
 
       {/* 3. Enterprise & Institutional Partnership Banner */}
       <section className="container mx-auto px-4 pb-20">
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#003d29] to-[#044e36] text-white p-8 sm:p-14 shadow-xl">
+        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#1E73BE] to-[#044e36] text-white p-8 sm:p-14 shadow-xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-white/10 px-3 py-1 rounded-full">
@@ -167,7 +167,7 @@ export default function ProgramsPage() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Button
                   asChild
-                  className="rounded-full bg-white text-[#003d29] hover:bg-emerald-50 font-black text-xs h-11 px-7 shadow-lg"
+                  className="rounded-full bg-white text-[#1E73BE] hover:bg-emerald-50 font-black text-xs h-11 px-7 shadow-lg"
                 >
                   <Link href="/contact" className="flex items-center gap-2">
                     <span>Contact Technical Advisory</span>

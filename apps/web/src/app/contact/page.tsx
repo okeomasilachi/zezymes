@@ -42,7 +42,7 @@ export default function ContactPage() {
   return (
     <div className="container mx-auto px-4 py-12 max-w-5xl">
       <div className="text-center max-w-2xl mx-auto mb-12">
-        <span className="text-xs font-bold uppercase tracking-widest text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#1E73BE] bg-emerald-50 px-3 py-1 rounded-full">
           Get in Touch
         </span>
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-3">
@@ -55,7 +55,7 @@ export default function ContactPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Contact Info Card */}
-        <div className="lg:col-span-5 bg-[#003d29] text-white rounded-3xl p-8 space-y-6 shadow-md">
+        <div className="lg:col-span-5 bg-[#1E73BE] text-white rounded-3xl p-8 space-y-6 shadow-md">
           <h2 className="text-xl font-bold tracking-tight">Corporate Office & Plant</h2>
           <p className="text-xs text-emerald-100/90 leading-relaxed">
             Visit our corporate headquarters or get in touch through our customer support channels.
@@ -184,7 +184,7 @@ export default function ContactPage() {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="w-full h-11 rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold text-xs shadow-md"
+              className="w-full h-11 rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold text-xs shadow-md"
             >
               {isSubmitting ? "Sending..." : "Send Message"}
             </Button>

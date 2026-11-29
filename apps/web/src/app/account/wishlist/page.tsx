@@ -25,7 +25,7 @@ export default function WishlistPage() {
           <p className="text-xs sm:text-sm text-slate-500 max-w-sm mx-auto">
             Browse our catalog of bio-enzyme solutions and click the heart icon on any product to save it for later.
           </p>
-          <Button asChild className="rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold h-11 px-8">
+          <Button asChild className="rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold h-11 px-8">
             <Link href="/shop">Explore Products</Link>
           </Button>
         </div>
@@ -34,7 +34,7 @@ export default function WishlistPage() {
           <p className="text-xs text-slate-500">
             You have {wishlist.length} saved product(s).
           </p>
-          <Button asChild className="rounded-full bg-[#003d29] text-white">
+          <Button asChild className="rounded-full bg-[#1E73BE] text-white">
             <Link href="/shop">Continue Shopping</Link>
           </Button>
         </div>

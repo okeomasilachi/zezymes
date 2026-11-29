@@ -114,7 +114,7 @@ function TrackOrderContent() {
           <Button
             type="submit"
             disabled={isLoading}
-            className="w-full h-11 rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold"
+            className="w-full h-11 rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold"
           >
             {isLoading ? "Searching Registry..." : "Track Shipment"}
           </Button>
@@ -139,7 +139,7 @@ function TrackOrderContent() {
                 {orderData.orderNumber}
               </h3>
             </div>
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-[#1E73BE]">
               {orderData.status}
             </span>
           </div>
@@ -154,7 +154,7 @@ function TrackOrderContent() {
                   <div
                     className={`size-10 rounded-full flex items-center justify-center mb-2 transition-colors ${
                       isPassed
-                        ? "bg-[#003d29] text-white shadow-xs"
+                        ? "bg-[#1E73BE] text-white shadow-xs"
                         : "bg-slate-100 text-slate-400"
                     }`}
                   >
@@ -199,7 +199,7 @@ function TrackOrderContent() {
             </div>
             <div className="text-right">
               <span className="text-slate-400 block">Total Amount</span>
-              <span className="text-base font-extrabold text-[#003d29]">
+              <span className="text-base font-extrabold text-[#1E73BE]">
                 {formatNaira(orderData.totalAmount)}
               </span>
             </div>

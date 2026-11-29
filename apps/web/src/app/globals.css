@@ -13,32 +13,38 @@
     --popover: 0 0% 100%;
     --popover-foreground: 215 25% 15%;
 
-    /* Deep Botanical Green (#003d29) -> HSL 160 100% 12% */
-    --primary: 160 100% 12%;
+    /* Primary Brand Blue (#1E73BE) -> HSL 208 73% 43% */
+    --primary: 208 73% 43%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 40 40% 96%;
-    --secondary-foreground: 160 100% 12%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 208 73% 43%;
 
     --muted: 210 20% 96%;
     --muted-foreground: 215 16% 47%;
 
-    --accent: 155 35% 93%;
-    --accent-foreground: 160 100% 12%;
+    --accent: 208 60% 94%;
+    --accent-foreground: 208 73% 43%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 214 20% 91%;
     --input: 214 20% 91%;
-    --ring: 160 100% 12%;
+    --ring: 208 73% 43%;
 
     --radius: 0.75rem;
 
-    /* Custom tokens matching exact reference */
-    --brand-botanical: #003d29;
-    --brand-botanical-dark: #002e1f;
-    --brand-botanical-light: #02593d;
+    /* Custom tokens */
+    --brand-primary: #1E73BE;
+    --brand-primary-hover: #185ea0;
+    --brand-primary-light: #e8f2fa;
+    --brand-botanical: #1E73BE;
+    --brand-botanical-dark: #124b80;
+    --brand-botanical-obsidian: #0d2844;
+    --brand-botanical-light: #2b84d4;
+    --brand-electric: #1E73BE;
+    --brand-electric-lime: #8CEE05;
     --brand-warm-sand: #FBF0E4;
     --brand-warm-sand-dark: #F3E5D4;
     --brand-rating-star: #008450;
@@ -55,7 +61,7 @@
     --popover: 215 28% 12%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 155 70% 40%;
+    --primary: 208 73% 55%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 215 25% 18%;
@@ -82,7 +88,13 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-syne), system-ui, sans-serif;
+    font-feature-settings: "ss01" 1, "ss02" 1;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -91,6 +103,6 @@ html {
 }
 
 ::selection {
-  background-color: #003d29;
+  background-color: #1E73BE;
   color: #ffffff;
 }

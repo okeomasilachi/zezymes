@@ -60,7 +60,7 @@ export default function DistributorsPage() {
   return (
     <div className="container mx-auto px-4 py-12 max-w-4xl">
       <div className="text-center max-w-2xl mx-auto mb-12">
-        <span className="text-xs font-bold uppercase tracking-widest text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#1E73BE] bg-emerald-50 px-3 py-1 rounded-full">
           Commercial Partnerships
         </span>
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-3">
@@ -197,7 +197,7 @@ export default function DistributorsPage() {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="w-full h-12 rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold text-sm shadow-md"
+              className="w-full h-12 rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold text-sm shadow-md"
             >
               {isSubmitting ? "Submitting Application..." : "Submit Distributor Application"}
             </Button>

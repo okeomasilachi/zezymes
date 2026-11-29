@@ -32,7 +32,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <div className="space-y-4">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold text-[#1E73BE] bg-emerald-50 px-3 py-1 rounded-full">
             {article.category}
           </span>
           <div className="flex items-center gap-1 text-xs text-slate-400">

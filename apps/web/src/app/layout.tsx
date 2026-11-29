@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Syne, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/context/store-context";
 import { TopBar } from "@/components/layout/TopBar";
@@ -11,7 +11,21 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { AuthModal } from "@/components/auth/AuthModal";
 import { Toaster } from "@/components/ui/sonner";
 
-const inter = Inter({ subsets: ["latin"] });
+// Display / headings — geometric, precise, globally ambitious
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-syne",
+  display: "swap",
+});
+
+// Body / UI — humanist, warm, legible at every size
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Zenith Energy Enzymes Inc. | Bio-Organic Solutions & E-Commerce",
@@ -26,7 +40,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} min-h-screen flex flex-col bg-white antialiased`}>
+      <body className={`${syne.variable} ${dmSans.variable} font-sans min-h-screen flex flex-col bg-white antialiased`}>
         <StoreProvider>
           <TopBar />
           <Navbar />

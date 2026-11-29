@@ -6,7 +6,7 @@ import { Phone, ChevronDown, MapPin } from "lucide-react";
 
 export function TopBar() {
   return (
-    <div className="bg-[#003d29] text-white text-xs py-2 px-4 border-b border-emerald-950/40">
+    <div className="bg-[#1E73BE] text-white text-xs py-2 px-4 border-b border-emerald-950/40">
       <div className="container mx-auto flex items-center justify-between">
         {/* Left: Contact Phone */}
         <div className="flex items-center gap-2">

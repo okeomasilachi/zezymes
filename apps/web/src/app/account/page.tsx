@@ -23,7 +23,7 @@ export default function AccountPage() {
         </p>
         <Button
           onClick={() => setIsAuthModalOpen(true)}
-          className="w-full h-11 rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold"
+          className="w-full h-11 rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold"
         >
           Sign In / Register with Better Auth
         </Button>
@@ -56,16 +56,16 @@ export default function AccountPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <Link
           href="/account/orders"
-          className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#003d29] hover:shadow-md transition-all space-y-2 block"
+          className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#1E73BE] hover:shadow-md transition-all space-y-2 block"
         >
-          <Package className="size-6 text-[#003d29]" />
+          <Package className="size-6 text-[#1E73BE]" />
           <h3 className="text-base font-bold text-slate-900">My Orders</h3>
           <p className="text-xs text-slate-500">View recent transactions and active courier tracking</p>
         </Link>
 
         <Link
           href="/account/wishlist"
-          className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#003d29] hover:shadow-md transition-all space-y-2 block"
+          className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#1E73BE] hover:shadow-md transition-all space-y-2 block"
         >
           <Heart className="size-6 text-rose-500" />
           <h3 className="text-base font-bold text-slate-900">Saved Wishlist ({wishlist.length})</h3>
@@ -76,9 +76,9 @@ export default function AccountPage() {
           href="/admin"
           className="p-6 rounded-2xl bg-emerald-50/50 border border-emerald-200 hover:border-emerald-600 hover:shadow-md transition-all space-y-2 block"
         >
-          <ShieldCheck className="size-6 text-emerald-800" />
+          <ShieldCheck className="size-6 text-[#1E73BE]" />
           <h3 className="text-base font-bold text-emerald-900">Admin Operations</h3>
-          <p className="text-xs text-emerald-700">Access store fulfillment and product catalog management</p>
+          <p className="text-xs text-[#1E73BE]">Access store fulfillment and product catalog management</p>
         </Link>
       </div>
     </div>

@@ -58,7 +58,7 @@ export function CategoryGrid() {
         </div>
         <Link
           href="/shop"
-          className="text-xs sm:text-sm font-bold text-[#003d29] hover:underline flex items-center gap-1"
+          className="text-xs sm:text-sm font-bold text-[#1E73BE] hover:underline flex items-center gap-1"
         >
           View Catalog →
         </Link>
@@ -81,14 +81,14 @@ export function CategoryGrid() {
                 />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#003d29] transition-colors">
+                <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#1E73BE] transition-colors">
                   {c.title}
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">{c.items}</p>
               </div>
             </div>
 
-            <div className="size-8 rounded-full bg-slate-50 group-hover:bg-[#003d29] text-slate-400 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+            <div className="size-8 rounded-full bg-slate-50 group-hover:bg-[#1E73BE] text-slate-400 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
               <ArrowRight className="size-4" />
             </div>
           </Link>

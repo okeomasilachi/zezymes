@@ -144,7 +144,7 @@ export function AdminDashboardClient({
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
         <div>
           <div className="flex items-center gap-2">
-            <ShieldCheck className="size-6 text-[#003d29]" />
+            <ShieldCheck className="size-6 text-[#1E73BE]" />
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               Zenith Operations & Administration
             </h1>
@@ -154,7 +154,7 @@ export function AdminDashboardClient({
           </p>
         </div>
 
-        <Badge variant="outline" className="border-emerald-600 text-emerald-800 bg-emerald-50 text-xs px-3 py-1 font-bold">
+        <Badge variant="outline" className="border-emerald-600 text-[#1E73BE] bg-emerald-50 text-xs px-3 py-1 font-bold">
           Role: Super Administrator
         </Badge>
       </div>
@@ -186,7 +186,7 @@ export function AdminDashboardClient({
             <Card className="rounded-2xl border-slate-200 shadow-2xs">
               <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-xs font-bold text-slate-500 uppercase">Total Orders</CardTitle>
-                <ShoppingBag className="size-4 text-[#003d29]" />
+                <ShoppingBag className="size-4 text-[#1E73BE]" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-black text-slate-900">{stats.totalOrders || 18}</div>
@@ -197,7 +197,7 @@ export function AdminDashboardClient({
             <Card className="rounded-2xl border-slate-200 shadow-2xs">
               <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-xs font-bold text-slate-500 uppercase">Live Products</CardTitle>
-                <Package className="size-4 text-emerald-700" />
+                <Package className="size-4 text-[#1E73BE]" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-black text-slate-900">{stats.totalProducts}</div>
@@ -240,7 +240,7 @@ export function AdminDashboardClient({
                       <TableRow key={o.id}>
                         <TableCell className="font-mono font-bold">{o.orderNumber}</TableCell>
                         <TableCell>{o.customerName}</TableCell>
-                        <TableCell className="font-extrabold text-[#003d29]">{formatNaira(o.totalAmount)}</TableCell>
+                        <TableCell className="font-extrabold text-[#1E73BE]">{formatNaira(o.totalAmount)}</TableCell>
                         <TableCell>
                           <Badge variant="outline" className="text-[10px] font-bold">
                             {o.status}
@@ -288,11 +288,11 @@ export function AdminDashboardClient({
                       <div className="font-bold text-slate-800">{o.customerName}</div>
                       <div className="text-[11px] text-slate-400">{o.customerPhone}</div>
                     </TableCell>
-                    <TableCell className="font-black text-[#003d29]">{formatNaira(o.totalAmount)}</TableCell>
+                    <TableCell className="font-black text-[#1E73BE]">{formatNaira(o.totalAmount)}</TableCell>
                     <TableCell>
                       <Badge
                         variant={o.paymentStatus === "PAID" ? "default" : "outline"}
-                        className={`text-[10px] ${o.paymentStatus === "PAID" ? "bg-emerald-600 text-white" : ""}`}
+                        className={`text-[10px] ${o.paymentStatus === "PAID" ? "bg-[#1E73BE] text-white" : ""}`}
                       >
                         {o.paymentStatus}
                       </Badge>
@@ -309,7 +309,7 @@ export function AdminDashboardClient({
                           variant="outline"
                           disabled={updatingId === o.id}
                           onClick={() => handleUpdateOrderStatus(o.id, "SHIPPED")}
-                          className="h-7 text-[11px] rounded-full text-emerald-800 border-emerald-300 hover:bg-emerald-50"
+                          className="h-7 text-[11px] rounded-full text-[#1E73BE] border-emerald-300 hover:bg-emerald-50"
                         >
                           <Truck className="size-3 mr-1" />
                           Mark Shipped
@@ -320,7 +320,7 @@ export function AdminDashboardClient({
                           size="sm"
                           disabled={updatingId === o.id}
                           onClick={() => handleUpdateOrderStatus(o.id, "DELIVERED")}
-                          className="h-7 text-[11px] rounded-full bg-[#003d29] hover:bg-[#024d35] text-white"
+                          className="h-7 text-[11px] rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white"
                         >
                           <CheckCircle2 className="size-3 mr-1" />
                           Mark Delivered
@@ -354,14 +354,14 @@ export function AdminDashboardClient({
                     <TableCell className="font-bold text-slate-800">{p.name}</TableCell>
                     <TableCell className="font-mono text-slate-400">{p.sku}</TableCell>
                     <TableCell>{p.category?.name}</TableCell>
-                    <TableCell className="font-extrabold text-[#003d29]">{formatNaira(p.basePrice)}</TableCell>
+                    <TableCell className="font-extrabold text-[#1E73BE]">{formatNaira(p.basePrice)}</TableCell>
                     <TableCell>
                       <span className={p.stockQuantity < 50 ? "text-amber-600 font-bold" : "text-slate-700"}>
                         {p.stockQuantity} units
                       </span>
                     </TableCell>
                     <TableCell>
-                      <Badge variant="outline" className="text-[10px] text-emerald-700 border-emerald-300 bg-emerald-50">
+                      <Badge variant="outline" className="text-[10px] text-[#1E73BE] border-emerald-300 bg-emerald-50">
                         Active
                       </Badge>
                     </TableCell>
@@ -466,7 +466,7 @@ export function AdminDashboardClient({
                 <Button
                   type="submit"
                   disabled={isSavingSettings}
-                  className="rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold text-xs h-10 px-6"
+                  className="rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold text-xs h-10 px-6"
                 >
                   {isSavingSettings ? "Saving Settings..." : "Save Configuration"}
                 </Button>

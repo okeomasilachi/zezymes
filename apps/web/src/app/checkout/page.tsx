@@ -155,7 +155,7 @@ export default function CheckoutPage() {
         <p className="text-sm text-slate-500 mt-2">
           Add items to your cart before proceeding to checkout.
         </p>
-        <Button asChild className="mt-6 rounded-full bg-[#003d29] hover:bg-[#024d35] text-white">
+        <Button asChild className="mt-6 rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white">
           <Link href="/shop">Return to Shop</Link>
         </Button>
       </div>
@@ -184,7 +184,7 @@ export default function CheckoutPage() {
           <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Truck className="size-4 text-[#003d29]" />
+                <Truck className="size-4 text-[#1E73BE]" />
                 1. Delivery Information
               </h2>
               <span className="text-xs text-slate-400">Step 1 of 2</span>
@@ -298,7 +298,7 @@ export default function CheckoutPage() {
           <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <CreditCard className="size-4 text-[#003d29]" />
+                <CreditCard className="size-4 text-[#1E73BE]" />
                 2. Payment Details
               </h2>
               <span className="text-xs text-slate-400">Step 2 of 2</span>
@@ -309,7 +309,7 @@ export default function CheckoutPage() {
               onValueChange={setPaymentMethod}
               className="space-y-3"
             >
-              <div className="flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-[#003d29] cursor-pointer transition-colors">
+              <div className="flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-[#1E73BE] cursor-pointer transition-colors">
                 <div className="flex items-center gap-3">
                   <RadioGroupItem value="card" id="pay-card" />
                   <Label htmlFor="pay-card" className="cursor-pointer font-bold text-sm text-slate-800">
@@ -321,7 +321,7 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-[#003d29] cursor-pointer transition-colors">
+              <div className="flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-[#1E73BE] cursor-pointer transition-colors">
                 <div className="flex items-center gap-3">
                   <RadioGroupItem value="cod" id="pay-cod" />
                   <Label htmlFor="pay-cod" className="cursor-pointer font-bold text-sm text-slate-800">
@@ -331,7 +331,7 @@ export default function CheckoutPage() {
                 <Truck className="size-4 text-slate-400" />
               </div>
 
-              <div className="flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-[#003d29] cursor-pointer transition-colors">
+              <div className="flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-[#1E73BE] cursor-pointer transition-colors">
                 <div className="flex items-center gap-3">
                   <RadioGroupItem value="wallet" id="pay-wallet" />
                   <Label htmlFor="pay-wallet" className="cursor-pointer font-bold text-sm text-slate-800">
@@ -421,7 +421,7 @@ export default function CheckoutPage() {
             <Separator className="my-2" />
             <div className="flex justify-between text-base font-extrabold text-slate-900">
               <span>Total Payment</span>
-              <span className="text-[#003d29]">{formatNaira(finalTotal)}</span>
+              <span className="text-[#1E73BE]">{formatNaira(finalTotal)}</span>
             </div>
           </div>
 
@@ -429,7 +429,7 @@ export default function CheckoutPage() {
           <Button
             type="submit"
             disabled={isProcessing}
-            className="w-full h-12 rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold text-sm shadow-md transition-all"
+            className="w-full h-12 rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold text-sm shadow-md transition-all"
           >
             {isProcessing ? "Processing Order..." : `Confirm & Pay ${formatNaira(finalTotal)}`}
           </Button>

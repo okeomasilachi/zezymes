@@ -53,7 +53,7 @@ export default async function CustomerOrdersPage() {
                   <Badge variant="outline" className="text-[10px] font-bold">
                     {o.status}
                   </Badge>
-                  <Badge className="text-[10px] bg-emerald-100 text-emerald-800 font-bold">
+                  <Badge className="text-[10px] bg-emerald-100 text-[#1E73BE] font-bold">
                     {o.paymentStatus}
                   </Badge>
                 </div>
@@ -77,7 +77,7 @@ export default async function CustomerOrdersPage() {
                   Date: {new Date(o.createdAt).toLocaleDateString()}
                 </span>
                 <div className="flex items-center gap-4">
-                  <span className="text-sm font-extrabold text-[#003d29]">
+                  <span className="text-sm font-extrabold text-[#1E73BE]">
                     Total: {formatNaira(o.totalAmount)}
                   </span>
                   <Button asChild size="sm" variant="outline" className="rounded-full text-xs h-8">

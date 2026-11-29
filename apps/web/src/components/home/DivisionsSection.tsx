@@ -1,121 +1,205 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Leaf, Fuel, HeartPulse, Sparkles } from "lucide-react";
+import { ArrowRight, Leaf, Fuel, HeartPulse, Sparkles, Check, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+const DIVISIONS = [
+  {
+    id: "agro",
+    name: "Zenith Enzymes Agro",
+    badge: "Agro-Biotechnology",
+    tagline: "Double harvest yields with organic bio-catalytic acceleration.",
+    description:
+      "Organic liquid fertilizers, soil rejuvenators, and digestive animal enzymes designed to double farm yields, neutralize toxic salts, and safeguard poultry & aquaculture vitality.",
+    image: "/images/products/agric-zyme-3x.jpeg",
+    accent: "#00E575",
+    wash: "from-emerald-50/80 to-teal-50/40",
+    border: "border-emerald-200/60",
+    metrics: [
+      { label: "Yield Increase", value: "+45% Avg." },
+      { label: "Chemical Reduction", value: "80 - 100%" },
+      { label: "Absorption Speed", value: "Within 48h" },
+    ],
+    href: "/programs/agro",
+  },
+  {
+    id: "envirotech",
+    name: "Zenith Enzymes EnviroTech",
+    badge: "Hydrocarbon & Ecology",
+    tagline: "Rapid biological remediation for oilfields and industrial effluents.",
+    description:
+      "High-performance bio-catalytic enzymes for hydrocarbon sludge degradation, crude oil spill remediation, oil tank degreasing, and industrial wastewater treatment.",
+    image: "/images/products/evergreen-zyme.jpeg",
+    accent: "#0284c7",
+    wash: "from-sky-50/80 to-blue-50/40",
+    border: "border-sky-200/60",
+    metrics: [
+      { label: "Hydrocarbon Cleared", value: "99.4%" },
+      { label: "Toxicity Rating", value: "Zero Residue" },
+      { label: "Compliance", value: "DPR / NOSDRA" },
+    ],
+    href: "/programs/envirotech",
+  },
+  {
+    id: "nutrition",
+    name: "Zenith Enzymes Nutrition",
+    badge: "Human Vitality",
+    tagline: "Cellular nutrition and cardiovascular bio-availability.",
+    description:
+      "Cellular antioxidants, Co-enzyme Q10 formulations, and vital metabolic nutrients supporting cardiovascular elasticity, cellular longevity, and digestive equilibrium.",
+    image: "/images/products/fish-zyme.jpeg",
+    accent: "#e11d48",
+    wash: "from-rose-50/80 to-orange-50/40",
+    border: "border-rose-200/60",
+    metrics: [
+      { label: "Bio-Availability", value: "3.8x Higher" },
+      { label: "Purity Grade", value: "Pharmaceutical" },
+      { label: "Antioxidant Index", value: "High ORAC" },
+    ],
+    href: "/programs/nutrition",
+  },
+  {
+    id: "personal-care",
+    name: "Zenith Enzymes Personal Care",
+    badge: "Organic Hygiene & Pets",
+    tagline: "Hypoallergenic dermal enzymes and natural odor elimination.",
+    description:
+      "All-natural, non-toxic pet shampoos, organic odor-eliminating coat enhancers, and gentle dermal hygiene solutions engineered without synthetic parabens.",
+    image: "/images/products/poultry-zyme.jpeg",
+    accent: "#8b5cf6",
+    wash: "from-purple-50/80 to-indigo-50/40",
+    border: "border-purple-200/60",
+    metrics: [
+      { label: "Hypoallergenic", value: "100% Gentle" },
+      { label: "Odor Neutralization", value: "Instant Enzymatic" },
+      { label: "Chemical Preservatives", value: "0% Paraben" },
+    ],
+    href: "/programs/personal-care",
+  },
+];
+
 export function DivisionsSection() {
-  const divisions = [
-    {
-      id: "agro",
-      name: "Zenith Enzymes Agro",
-      icon: Leaf,
-      badge: "Agriculture & Livestock",
-      description:
-        "Organic liquid fertilizers, soil rejuvenators, and digestive enzymes designed to double farm yields and safeguard livestock vitality.",
-      image: "/images/products/agric-zyme-3x.jpeg",
-      href: "/programs/agro",
-    },
-    {
-      id: "envirotech",
-      name: "Zenith Enzymes EnviroTech",
-      icon: Fuel,
-      badge: "Oilfield & Ecology",
-      description:
-        "High-performance bio-catalytic enzymes for hydrocarbon sludge degradation, crude oil spill remediation, and industrial effluent cleanup.",
-      image: "/images/products/evergreen-zyme.jpeg",
-      href: "/programs/envirotech",
-    },
-    {
-      id: "nutrition",
-      name: "Zenith Enzymes Nutrition",
-      icon: HeartPulse,
-      badge: "Human Wellness",
-      description:
-        "Cellular antioxidants, Co-enzyme Q10 formulations, and vital metabolic nutrients supporting cardiovascular vitality and longevity.",
-      image: "/images/products/fish-zyme.jpeg",
-      href: "/programs/nutrition",
-    },
-    {
-      id: "personal-care",
-      name: "Zenith Enzymes Personal Care",
-      icon: Sparkles,
-      badge: "Pet Care & Hygiene",
-      description:
-        "All-natural, non-toxic pet shampoos, odor-eliminating enzyme coats, and gentle dermal hygiene solutions for families.",
-      image: "/images/products/poultry-zyme.jpeg",
-      href: "/programs/personal-care",
-    },
-  ];
+  const [activeTab, setActiveTab] = useState(0);
+  const currentDiv = DIVISIONS[activeTab];
 
   return (
     <section className="container mx-auto px-4 py-16">
-      <div className="text-center max-w-2xl mx-auto mb-12">
-        <span className="text-xs font-bold uppercase tracking-widest text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">
-          Core Operating Programs
+      {/* Editorial Section Header */}
+      <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#1E73BE] bg-emerald-50 border border-emerald-200/50 px-3.5 py-1.5 rounded-full inline-block">
+          Core Operating Divisions
         </span>
-        <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-3">
-          Specialized Bio-Enzyme Solutions Across Industries
+        <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          Specialized Bio-Enzyme Formulations Across Industries
         </h2>
-        <p className="text-sm text-slate-600 mt-2">
-          From soil enrichment and animal aquaculture to crude oilfield decontamination, Zenith Energy Enzymes delivers targeted biological efficacy.
+        <p className="text-sm text-slate-600 leading-relaxed font-normal">
+          From soil bioremediation and poultry vitality to crude oilfield decontamination, our targeted enzymes deliver scientifically verified biological reactions.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {divisions.map((div) => {
-          const IconComp = div.icon;
-          return (
-            <div
-              key={div.id}
-              className="group relative rounded-3xl overflow-hidden border border-slate-100 bg-white shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-            >
-              {/* Image banner */}
-              <div className="relative h-56 w-full overflow-hidden bg-slate-100">
+      {/* Tab Selectors (Delight-Style Underline & Pill Navigation) */}
+      <div className="flex items-center justify-center overflow-x-auto pb-4 gap-2 mb-8">
+        <div className="inline-flex p-1.5 rounded-full bg-slate-100 border border-slate-200/70">
+          {DIVISIONS.map((div, idx) => {
+            const isSelected = activeTab === idx;
+            return (
+              <button
+                key={div.id}
+                onClick={() => setActiveTab(idx)}
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
+                  isSelected
+                    ? "bg-[#051A14] text-[#00E575] shadow-md"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+                role="tab"
+                aria-selected={isSelected}
+              >
+                {div.name}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Sticky/Split Spotlight Card for Current Division */}
+      <div
+        className={`relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br ${currentDiv.wash} border ${currentDiv.border} p-6 sm:p-10 lg:p-12 shadow-sm transition-all duration-500`}
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Left Editorial Copy */}
+          <div className="lg:col-span-7 space-y-5 text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-slate-200 text-xs font-bold text-slate-800 shadow-xs">
+              <span className="size-2 rounded-full bg-emerald-500" />
+              <span>{currentDiv.badge}</span>
+            </div>
+
+            <h3 className="text-2xl sm:text-4xl font-black text-slate-950 tracking-tight leading-tight">
+              {currentDiv.tagline}
+            </h3>
+
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              {currentDiv.description}
+            </p>
+
+            {/* Division Metrics Strip */}
+            <div className="grid grid-cols-3 gap-3 pt-2">
+              {currentDiv.metrics.map((m) => (
+                <div
+                  key={m.label}
+                  className="bg-white/80 backdrop-blur-md rounded-2xl p-3 border border-slate-200/70 text-left shadow-xs"
+                >
+                  <div className="text-base sm:text-xl font-black text-slate-900 tabular-nums">
+                    {m.value}
+                  </div>
+                  <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
+                    {m.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-2 flex items-center gap-3">
+              <Button
+                asChild
+                className="h-12 px-7 rounded-full bg-[#051A14] hover:bg-[#124b80] text-white font-black text-xs sm:text-sm shadow-md"
+              >
+                <Link href={currentDiv.href} className="flex items-center gap-2">
+                  <span>Explore {currentDiv.name}</span>
+                  <ArrowRight className="size-4" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+
+          {/* Right Product Preview Card */}
+          <div className="lg:col-span-5 relative flex items-center justify-center">
+            <div className="relative w-full max-w-sm rounded-3xl bg-white border border-slate-200/80 p-6 shadow-xl space-y-4">
+              <div className="relative h-60 w-full rounded-2xl overflow-hidden bg-slate-50 flex items-center justify-center">
                 <Image
-                  src={div.image}
-                  alt={div.name}
+                  src={currentDiv.image}
+                  alt={currentDiv.name}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="object-contain p-4 transition-transform duration-500 hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/30 to-transparent" />
-                <div className="absolute top-4 left-4">
-                  <span className="text-xs font-bold text-white bg-[#003d29]/90 backdrop-blur-xs px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
-                    <IconComp className="size-3.5 text-emerald-300" />
-                    {div.badge}
-                  </span>
-                </div>
-                <div className="absolute bottom-4 left-4 right-4">
-                  <h3 className="text-xl font-bold text-white tracking-tight">
-                    {div.name}
-                  </h3>
-                </div>
               </div>
 
-              {/* Body */}
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {div.description}
-                </p>
-
-                <div className="pt-2">
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="w-full h-11 rounded-full border-slate-200 hover:border-[#003d29] hover:bg-[#003d29] hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-2"
-                  >
-                    <Link href={div.href}>
-                      <span>Explore Program Solutions</span>
-                      <ArrowRight className="size-3.5" />
-                    </Link>
-                  </Button>
+              <div className="space-y-1">
+                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                  Industrial Specification
                 </div>
+                <div className="text-sm font-black text-slate-900">
+                  {currentDiv.name} Certified Formulation
+                </div>
+                <p className="text-xs text-slate-500">
+                  Available in bulk 1L, 4L, 20L commercial drums and custom oilfield quantities.
+                </p>
               </div>
             </div>
-          );
-        })}
+          </div>
+        </div>
       </div>
     </section>
   );

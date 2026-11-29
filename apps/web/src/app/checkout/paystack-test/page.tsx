@@ -53,7 +53,7 @@ function PaystackContent() {
         </div>
         <div className="text-right">
           <span className="text-xs text-slate-400 block">Amount</span>
-          <span className="text-base font-extrabold text-[#003d29]">{formatNaira(amount)}</span>
+          <span className="text-base font-extrabold text-[#1E73BE]">{formatNaira(amount)}</span>
         </div>
       </div>
 

@@ -48,7 +48,7 @@ export function CartDrawer() {
         {/* Header */}
         <SheetHeader className="pb-4 border-b border-slate-100">
           <SheetTitle className="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <ShoppingBag className="size-5 text-[#003d29]" />
+            <ShoppingBag className="size-5 text-[#1E73BE]" />
             Your Shopping Cart ({cart.length})
           </SheetTitle>
         </SheetHeader>
@@ -65,7 +65,7 @@ export function CartDrawer() {
               <Button
                 onClick={() => setIsCartOpen(false)}
                 asChild
-                className="mt-6 bg-[#003d29] hover:bg-[#024d35] rounded-full text-white"
+                className="mt-6 bg-[#1E73BE] hover:bg-[#185ea0] rounded-full text-white"
               >
                 <Link href="/shop">Start Shopping</Link>
               </Button>
@@ -92,11 +92,11 @@ export function CartDrawer() {
                     {item.name}
                   </h4>
                   {item.variantName && (
-                    <span className="inline-block text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md mt-0.5">
+                    <span className="inline-block text-[11px] font-semibold text-[#1E73BE] bg-emerald-50 px-2 py-0.5 rounded-md mt-0.5">
                       {item.variantName}
                     </span>
                   )}
-                  <p className="text-sm font-extrabold text-[#003d29] mt-1">
+                  <p className="text-sm font-extrabold text-[#1E73BE] mt-1">
                     {formatNaira(item.price)}
                   </p>
                 </div>
@@ -144,7 +144,7 @@ export function CartDrawer() {
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value)}
                 placeholder="Discount code (e.g. ZENITH10)"
-                className="flex-1 h-9 px-3 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#003d29]"
+                className="flex-1 h-9 px-3 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#1E73BE]"
               />
               <Button
                 type="submit"
@@ -175,14 +175,14 @@ export function CartDrawer() {
               <Separator className="my-2" />
               <div className="flex justify-between text-base font-extrabold text-slate-900">
                 <span>Total</span>
-                <span className="text-[#003d29]">{formatNaira(finalTotal)}</span>
+                <span className="text-[#1E73BE]">{formatNaira(finalTotal)}</span>
               </div>
             </div>
 
             {/* Checkout Button */}
             <Button
               onClick={handleCheckout}
-              className="w-full h-12 rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+              className="w-full h-12 rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
             >
               <span>Proceed to Checkout</span>
               <ArrowRight className="size-4" />

@@ -81,7 +81,7 @@ export function CookieBanner() {
       {/* Floating Bottom Banner */}
       <div className="fixed bottom-4 left-4 right-4 md:left-8 md:max-w-xl z-50 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 p-5 shadow-2xl space-y-4">
         <div className="flex items-start gap-3">
-          <div className="size-8 rounded-full bg-[#003d29]/10 text-[#003d29] flex items-center justify-center shrink-0 mt-0.5">
+          <div className="size-8 rounded-full bg-[#1E73BE]/10 text-[#1E73BE] flex items-center justify-center shrink-0 mt-0.5">
             <Cookie className="size-4" />
           </div>
           <div className="space-y-1 text-xs">
@@ -96,7 +96,7 @@ export function CookieBanner() {
           <Button
             size="sm"
             onClick={handleAcceptAll}
-            className="rounded-full bg-[#003d29] hover:bg-[#024d35] text-white text-xs font-bold h-9 px-4"
+            className="rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white text-xs font-bold h-9 px-4"
           >
             Accept All
           </Button>
@@ -122,7 +122,7 @@ export function CookieBanner() {
         <DialogContent className="sm:max-w-md p-6 rounded-2xl space-y-4">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <Shield className="size-5 text-[#003d29]" />
+              <Shield className="size-5 text-[#1E73BE]" />
               Cookie Preference Center
             </DialogTitle>
             <DialogDescription className="text-xs text-slate-500">
@@ -172,7 +172,7 @@ export function CookieBanner() {
             <Button
               size="sm"
               onClick={handleSaveCustom}
-              className="rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold text-xs h-9 px-6"
+              className="rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold text-xs h-9 px-6"
             >
               Save Preferences
             </Button>

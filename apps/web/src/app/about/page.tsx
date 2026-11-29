@@ -9,7 +9,7 @@ export default function AboutPage() {
     <div className="py-12 space-y-16">
       {/* Hero */}
       <section className="container mx-auto px-4 max-w-4xl text-center space-y-4">
-        <span className="text-xs font-bold uppercase tracking-widest text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#1E73BE] bg-emerald-50 px-3 py-1 rounded-full">
           About Zenith Energy Enzymes Inc.
         </span>
         <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
@@ -33,7 +33,7 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-[#003d29] text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-[#1E73BE] text-xs font-bold uppercase tracking-wider">
               <span>ZèE ENZYMES · When Results Matter</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -48,11 +48,11 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-2 gap-4 pt-2">
               <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-slate-100">
-                <span className="text-2xl font-black text-[#003d29]">20+</span>
+                <span className="text-2xl font-black text-[#1E73BE]">20+</span>
                 <p className="text-xs text-slate-500 font-semibold mt-0.5">Years of Biological Field Experience</p>
               </div>
               <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-slate-100">
-                <span className="text-2xl font-black text-[#003d29]">100%</span>
+                <span className="text-2xl font-black text-[#1E73BE]">100%</span>
                 <p className="text-xs text-slate-500 font-semibold mt-0.5">Organic &amp; Eco-Conscious Formulations</p>
               </div>
             </div>
@@ -62,7 +62,7 @@ export default function AboutPage() {
 
       {/* Core Principles */}
       <section className="container mx-auto px-4 py-8">
-        <div className="bg-[#003d29] text-white rounded-3xl p-8 sm:p-12 lg:p-16">
+        <div className="bg-[#1E73BE] text-white rounded-3xl p-8 sm:p-12 lg:p-16">
           <div className="max-w-2xl mx-auto text-center mb-12">
             <h2 className="text-3xl font-black tracking-tight">Our Core Commitments</h2>
             <p className="text-xs sm:text-sm text-emerald-100 mt-2">
@@ -111,7 +111,7 @@ export default function AboutPage() {
           Interested in distributing Zenith Energy Enzymes or integrating our bio-catalysts into your operations?
         </p>
         <div className="flex justify-center gap-4 pt-2">
-          <Button asChild className="rounded-full bg-[#003d29] hover:bg-[#024d35] text-white font-bold h-11 px-6">
+          <Button asChild className="rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold h-11 px-6">
             <Link href="/distributors">Become a Distributor</Link>
           </Button>
           <Button asChild variant="outline" className="rounded-full font-bold h-11 px-6">
