@@ -44,7 +44,7 @@ const SERVICES = [
     title: "Enzymes Agro",
     categoryLabel: "Flagship Agricultural Biotechnology",
     description: "Bio-catalytic organic liquid fertilizers, boosters, and natural pest repellents that condition soil mycorrhiza and accelerate crop yields by 35%–50% without chemical residues.",
-    image: "/myagropadi/svg/service1.svg",
+    image: "/images/hero-carousel/agro.jpg",
     alt: "Enzymes Agro - Bio-catalytic organic farming and soil conditioning",
     link: "/shop?division=agro",
     heightClass: "h-[250px] md:h-[400px]",
@@ -53,7 +53,7 @@ const SERVICES = [
     title: "Enzymes EnviroTech",
     categoryLabel: "Industrial Bioremediation & Ecology",
     description: "Bio-catalytic industrial formulations rapidly breaking down crude oil spills, petrochemical sludge, and toxic manufacturing effluents into harmless water and carbon dioxide.",
-    image: "/myagropadi/svg/service2.svg",
+    image: "/images/hero-carousel/envirotech.jpg",
     alt: "Enzymes EnviroTech - Industrial bioremediation and oilfield environmental restoration",
     link: "/programs/envirotech",
     heightClass: "h-[300px] md:h-[480px]",
@@ -62,7 +62,7 @@ const SERVICES = [
     title: "Enzymes Nutrition",
     categoryLabel: "Cellular Bio-Nutrition & Longevity",
     description: "Targeted bio-molecular nutrition catalysts leveraging pure CoQ10 and synergistic enzymes to support cellular bio-energetics, mitochondrial ATP, and antioxidant resilience.",
-    image: "/myagropadi/svg/service3.svg",
+    image: "/images/hero-carousel/nutrition.jpg",
     alt: "Enzymes Nutrition - Cellular bio-nutrition and mitochondrial support",
     link: "/programs/nutrition",
     heightClass: "h-[350px] md:h-[560px]",
@@ -71,7 +71,7 @@ const SERVICES = [
     title: "Enzymes Personal-Care",
     categoryLabel: "Gentle Eco-Friendly Pet & Dermal Hygiene",
     description: "Plant-derived hypoallergenic enzyme solutions that completely neutralize persistent organic odors at the cellular source, protecting companion animals and home living environments.",
-    image: "/myagropadi/svg/feature2.svg",
+    image: "/images/hero-carousel/personal-care.jpg",
     alt: "Enzymes Personal-Care - Hypoallergenic grooming and enzymatic odor neutralization",
     link: "/programs/personal-care",
     heightClass: "h-[280px] md:h-[440px]",
@@ -118,7 +118,7 @@ const EXPORTS = [
     title: "Agric Zyme 3x Organic Booster",
     description:
       "Our premier 3-in-1 bio-catalytic liquid fertilizer, growth accelerator, and natural repellent proven across staple grains, legumes, and commercial horticulture.",
-    image: "/myagropadi/svg/ginger.svg",
+    image: "/images/products/agric-zyme-3x.jpeg",
     alt: "Agric Zyme 3x organic liquid fertilizer in commercial crop farming",
     marginClass: "md:mt-0",
   },
@@ -126,7 +126,7 @@ const EXPORTS = [
     title: "EnviroTech Industrial Bioremediator",
     description:
       "Rapidly digests complex hydrocarbons, petrochemical sludge, and oilfield discharge into harmless water and carbon dioxide, safeguarding global habitats.",
-    image: "/myagropadi/svg/sesame.svg",
+    image: "/images/products/herbi-zyme.jpeg",
     alt: "EnviroTech industrial bioremediation and environmental safety",
     marginClass: "md:mt-16",
   },
@@ -134,7 +134,7 @@ const EXPORTS = [
     title: "Livestock & Aquaculture Catalysts",
     description:
       "Specialized enzyme additives (Poultry Zyme, Fish Zyme, Livestock Zyme) that enhance nutrient absorption and optimize health with zero chemical residues.",
-    image: "/myagropadi/svg/cashew.svg",
+    image: "/images/products/livestock-zyme.jpeg",
     alt: "Organic enzyme additives for livestock, poultry and aquaculture",
     marginClass: "md:mt-32",
   },
@@ -745,105 +745,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
-      {/* ==========================================================
-          FOOTER (Exact Radial Gradient Footer matching theme)
-      ========================================================== */}
-      <footer
-        className="w-full pt-16 pb-8 overflow-hidden"
-        style={{
-          background: "radial-gradient(ellipse at center, #124b80 0%, #0d2844 70%)",
-        }}
-      >
-        {/* Block 1 — Promo CTA Lime Card */}
-        <div className="max-w-[1100px] mx-auto px-4 md:px-8 mb-16">
-          <div className="rounded-[24px] bg-[#DAEE9A] px-6 py-12 md:px-12 md:py-16 text-center space-y-4 shadow-xl relative overflow-hidden">
-            <h2 className="text-2xl sm:text-4xl lg:text-[36px] font-semibold text-[#1E73BE] leading-tight max-w-2xl mx-auto">
-              Join the Organic Bio-Catalytic Revolution
-            </h2>
-            <p className="mx-auto max-w-2xl text-base sm:text-xl text-[#666666] leading-relaxed">
-              Partner with Zenith Energy Enzymes Group to multiply agricultural yields, remediate industrial habitats, and foster sustainable wealth through natural science.
-            </p>
-            <div className="pt-4 flex justify-center">
-              <AgropadiButton text="Contact our team" href="/contact" />
-            </div>
-          </div>
-        </div>
-
-        {/* Block 2 — Main Footer Links Grid */}
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 md:grid-cols-[2fr_2fr_1fr] gap-10 lg:gap-16 border-t border-[#DAEE9A]/30">
-          <div className="space-y-4">
-            <Image
-              src="/logo.png"
-              alt="Zenith Energy Enzymes Inc. logo"
-              width={200}
-              height={80}
-              className="w-[180px] md:w-[200px] h-auto object-contain brightness-0 invert"
-            />
-            <p className="text-sm sm:text-base text-[#DAEE9A] leading-relaxed max-w-sm">
-              Zenith Energy Enzymes Group — Pioneering enzyme-based solutions for agriculture, industry, environmental sustainability, and human wellness since 2003.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="font-bold text-[#DAEE9A] text-lg mb-4">Core Divisions &amp; Links</h4>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[#DAEE9A]">
-              <Link href="/" className="hover:underline">Home</Link>
-              <Link href="/about" className="hover:underline">About Zenith</Link>
-              <Link href="/shop?division=agro" className="hover:underline">Enzymes Agro</Link>
-              <Link href="/programs/envirotech" className="hover:underline">Enzymes EnviroTech</Link>
-              <Link href="/programs/nutrition" className="hover:underline">Enzymes Nutrition</Link>
-              <Link href="/programs/personal-care" className="hover:underline">Enzymes Personal-Care</Link>
-              <Link href="/shop" className="hover:underline">Products Catalog</Link>
-              <Link href="/distributors" className="hover:underline">Distributors</Link>
-              <Link href="/faq" className="hover:underline">FAQs</Link>
-              <Link href="/contact" className="hover:underline">Contact Advisory</Link>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="font-bold text-[#DAEE9A] text-lg mb-4">Corporate Office</h4>
-            <p className="text-sm text-[#DAEE9A]">
-              KM 37 Abuja–Keffi Expressway, Nasarawa State, Nigeria
-            </p>
-            <p className="text-sm text-[#DAEE9A]">
-              <a href="tel:+2347010022472" className="hover:underline">+234 (0) 701 002 2472</a>
-            </p>
-            <p className="text-sm text-[#DAEE9A]">
-              <a href="mailto:info@zenithenergyenzymes.com" className="hover:underline">info@zenithenergyenzymes.com</a>
-            </p>
-            <div className="pt-2 flex flex-col space-y-1 text-sm text-[#DAEE9A]/80">
-              <span className="font-semibold text-[#DAEE9A]">Legal</span>
-              <Link href="/privacy-policy" className="hover:underline">Privacy Policy</Link>
-              <Link href="/terms-and-conditions" className="hover:underline">Terms of Service</Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Block 3 — Oversized Cropped Wordmark */}
-        <div className="h-[80px] md:h-[130px] lg:h-[170px] w-full overflow-hidden flex items-center justify-center opacity-85 select-none pointer-events-none">
-          <span className="text-[60px] md:text-[180px] lg:text-[210px] font-bold tracking-[0.05em] text-[#DAEE9A] whitespace-nowrap leading-none">
-            ZENITH ENZYMES
-          </span>
-        </div>
-
-        {/* Block 4 — Bottom Copyright & Social Bar */}
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 border-t border-[#DAEE9A]/40 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#DAEE9A]">
-          <div>&copy; {new Date().getFullYear()} Zenith Energy Enzymes Group. All rights reserved.</div>
-          <div>Biotechnology Engineered in Nigeria for the World</div>
-          <div className="flex items-center gap-3">
-            {[Twitter, Linkedin, Instagram, Facebook].map((Icon, i) => (
-              <a
-                key={i}
-                href="#"
-                className="h-9 w-9 rounded-full border border-[#124b80] bg-[#DAEE9A] text-[#124b80] flex items-center justify-center hover:scale-105 transition-transform"
-              >
-                <Icon className="size-4" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
