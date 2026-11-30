@@ -1,7 +1,8 @@
 {
   "version": 2,
   "installCommand": "cd ../.. && pnpm install --frozen-lockfile && pnpm --filter @zenith/database db:generate",
-  "buildCommand": "pnpm build",
+  "buildCommand": "pnpm build && mkdir -p public",
+  "outputDirectory": "public",
   "rewrites": [
     {
       "source": "/(.*)",
