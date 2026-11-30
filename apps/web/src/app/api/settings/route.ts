@@ -1,37 +1,53 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@zenith/database";
+import { enforceArcjet, requireRole, logAudit, getClientIp } from "@/lib/security";
 
-export async function GET() {
-  try {
-    const settings = await prisma.siteSetting.findMany();
-    const map = settings.reduce((acc: any, s) => {
-      acc[s.key] = s.value;
-      return acc;
-    }, {});
-    return NextResponse.json(map);
-  } catch {
-    return NextResponse.json({
-      phone_primary: "+234 803 349 2090",
-      announcement_text: "Get Special Bulk & Seasonal Offers on Selected Bio-Enzymes",
-      office_address: "KM 37 Abuja–Keffi Expressway, Angwan Tofa, Karu, Nasarawa State, Nigeria",
-    });
+export async function GET(req: Request) {
+  const blocked = await enforceArcjet(req, "general");
+  if (blocked) return blocked;
+
+  const settings = await prisma.siteSetting.findMany();
+  const map: Record<string, string> = {};
+  for (const s of settings) {
+    map[s.key] = s.value;
   }
+  return NextResponse.json(map);
+}
+
+async function handleUpsert(req: Request) {
+  const blocked = await enforceArcjet(req, "general");
+  if (blocked) return blocked;
+
+  const { user, error } = await requireRole(req, ["ADMIN"]);
+  if (error) return error;
+
+  const data = await req.json();
+  if (!data.key || data.value === undefined) {
+    return NextResponse.json({ error: "key and value are required." }, { status: 400 });
+  }
+
+  const setting = await prisma.siteSetting.upsert({
+    where: { key: data.key },
+    update: { value: String(data.value) },
+    create: { key: data.key, value: String(data.value) },
+  });
+
+  await logAudit({
+    userId: user.id,
+    action: "SITE_SETTING_UPDATED",
+    entity: "SiteSetting",
+    entityId: setting.id,
+    details: { key: data.key },
+    ipAddress: getClientIp(req),
+  });
+
+  return NextResponse.json(setting);
 }
 
 export async function POST(req: Request) {
-  try {
-    const data = await req.json();
-    const { key, value } = data;
+  return handleUpsert(req);
+}
 
-    const setting = await prisma.siteSetting.upsert({
-      where: { key },
-      update: { value },
-      create: { key, value },
-    });
-
-    return NextResponse.json(setting);
-  } catch {
-    const data = await req.json().catch(() => ({ key: "setting", value: "" }));
-    return NextResponse.json({ key: data.key, value: data.value, success: true });
-  }
+export async function PATCH(req: Request) {
+  return handleUpsert(req);
 }

@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { prisma } from "@zenith/database";
-import { Package, ArrowRight } from "lucide-react";
+import { getSessionUser } from "@/lib/security";
+import { Package } from "lucide-react";
 import { formatNaira } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,8 +10,28 @@ import { Button } from "@/components/ui/button";
 export const dynamic = "force-dynamic";
 
 export default async function CustomerOrdersPage() {
+  const user = await getSessionUser();
+
+  if (!user) {
+    return (
+      <div className="container mx-auto px-4 py-16 text-center max-w-md space-y-4">
+        <Package className="size-12 text-slate-300 mx-auto" />
+        <h1 className="text-2xl font-black text-slate-900">Sign in to view orders</h1>
+        <p className="text-xs text-slate-500">
+          Sign in to see your personal order history and live delivery tracking.
+        </p>
+        <Button asChild className="rounded-full bg-[#1E73BE] hover:bg-[#185ea0]">
+          <Link href="/account">Go to Sign In</Link>
+        </Button>
+      </div>
+    );
+  }
+
   const orders = await prisma.order.findMany({
-    take: 10,
+    where: {
+      OR: [{ userId: user.id }, { guestEmail: user.email }],
+    },
+    take: 25,
     orderBy: { createdAt: "desc" },
     include: { items: true },
   });

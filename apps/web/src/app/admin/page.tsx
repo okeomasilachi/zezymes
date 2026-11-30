@@ -1,11 +1,35 @@
 import React from "react";
+import Link from "next/link";
 import { prisma } from "@zenith/database";
 import { FALLBACK_PRODUCTS } from "@/lib/catalog-data";
+import { getSessionUser } from "@/lib/security";
+import { ShieldAlert } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { AdminDashboardClient } from "./admin-client";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
+  const user = await getSessionUser();
+
+  if (!user || (user.role !== "ADMIN" && user.role !== "STAFF")) {
+    return (
+      <div className="container mx-auto px-4 py-20 max-w-md text-center space-y-4">
+        <div className="size-14 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
+          <ShieldAlert className="size-7" />
+        </div>
+        <h1 className="text-2xl font-black text-slate-900">Restricted Access</h1>
+        <p className="text-sm text-slate-500">
+          {user
+            ? `Your account (${user.email}) has role ${user.role}. STAFF or ADMIN privileges are required to view the operations portal.`
+            : "Please sign in with an authorized STAFF or ADMIN account to access this dashboard."}
+        </p>
+        <Button asChild className="rounded-full bg-[#1E73BE] hover:bg-[#185ea0]">
+          <Link href="/account">Go to Account</Link>
+        </Button>
+      </div>
+    );
+  }
   let products: any[] = [];
   let orders: any[] = [];
   let inquiries: any[] = [];
