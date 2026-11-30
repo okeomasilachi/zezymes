@@ -17,9 +17,9 @@ export async function getProducts(options?: {
     }
     if (options?.search) {
       where.OR = [
-        { name: { contains: options.search } },
-        { shortDescription: { contains: options.search } },
-        { sku: { contains: options.search } },
+        { name: { contains: options.search, mode: "insensitive" } },
+        { shortDescription: { contains: options.search, mode: "insensitive" } },
+        { sku: { contains: options.search, mode: "insensitive" } },
       ];
     }
 
@@ -79,6 +79,11 @@ export async function getProductBySlug(slug: string): Promise<ProductItem | null
         division: true,
         images: { orderBy: { order: "asc" } },
         variants: true,
+        reviews: {
+          where: { isApproved: true },
+          orderBy: { createdAt: "desc" },
+          take: 20,
+        },
       },
     });
     if (dbProduct) return dbProduct as any;

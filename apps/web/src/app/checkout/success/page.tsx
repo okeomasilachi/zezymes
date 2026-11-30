@@ -1,7 +1,10 @@
 import React from "react";
 import Link from "next/link";
+import { prisma } from "@zenith/database";
 import { CheckCircle2, Package, ArrowRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+export const dynamic = "force-dynamic";
 
 interface Props {
   searchParams: Promise<{
@@ -13,7 +16,39 @@ interface Props {
 
 export default async function OrderSuccessPage({ searchParams }: Props) {
   const { order, ref } = await searchParams;
-  const orderNumber = order || `ZE-${Date.now().toString().slice(-6)}`;
+
+  let resolvedOrderNumber = order || "";
+  let resolvedStatus = "Processing";
+
+  if (!resolvedOrderNumber && ref) {
+    try {
+      const payment = await prisma.payment.findUnique({
+        where: { reference: ref },
+        include: { order: true },
+      });
+      if (payment?.order) {
+        resolvedOrderNumber = payment.order.orderNumber;
+        resolvedStatus = payment.order.status;
+      }
+    } catch {
+      // Fallback to extracting ZE-XXXXXXXX from reference format T_ZE-XXXXXXXX_timestamp
+      const match = ref.match(/ZE-[A-Za-z0-9]+/);
+      if (match) resolvedOrderNumber = match[0];
+    }
+  } else if (resolvedOrderNumber) {
+    try {
+      const dbOrder = await prisma.order.findUnique({
+        where: { orderNumber: resolvedOrderNumber },
+      });
+      if (dbOrder) {
+        resolvedStatus = dbOrder.status;
+      }
+    } catch {
+      // keep defaults
+    }
+  }
+
+  const orderNumber = resolvedOrderNumber || "Pending Confirmation";
 
   return (
     <div className="container mx-auto px-4 py-16 max-w-xl text-center">
@@ -43,7 +78,7 @@ export default async function OrderSuccessPage({ searchParams }: Props) {
         <div className="flex items-center justify-between text-xs">
           <span className="text-slate-500">Status</span>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#1E73BE] font-bold">
-            Processing
+            {resolvedStatus}
           </span>
         </div>
       </div>

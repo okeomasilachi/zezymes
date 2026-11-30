@@ -1,8 +1,10 @@
 "use client";
 
+import React, { useState } from "react";
 import { ArrowUp, Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { toast } from "sonner";
 
 
 function AgropadiButton({
@@ -30,6 +32,33 @@ function AgropadiButton({
 }
 
 export function Footer() {
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [isSubscribing, setIsSubscribing] = useState(false);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim()) return;
+    setIsSubscribing(true);
+    try {
+      const res = await fetch("/api/leads/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: newsletterEmail.trim() }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error(data.error || "Could not subscribe. Please try again.");
+      } else {
+        toast.success("Subscribed to Zenith Energy Enzymes updates!");
+        setNewsletterEmail("");
+      }
+    } catch {
+      toast.error("Network error while subscribing.");
+    } finally {
+      setIsSubscribing(false);
+    }
+  };
+
   return (
     <footer
       className="w-full pt-16 pb-8 overflow-hidden"
@@ -65,6 +94,24 @@ export function Footer() {
           <p className="text-sm sm:text-base text-[#DAEE9A] leading-relaxed max-w-sm">
             Zenith Energy Enzymes Group Pioneering enzyme-based solutions for agriculture, industry, environmental sustainability, and human wellness since 2003.
           </p>
+          <form onSubmit={handleSubscribe} className="pt-2 flex flex-col sm:flex-row gap-2 max-w-sm">
+            <input
+              type="email"
+              required
+              value={newsletterEmail}
+              onChange={(e) => setNewsletterEmail(e.target.value)}
+              placeholder="Subscribe to field updates..."
+              aria-label="Newsletter email address"
+              className="flex-1 h-10 px-3.5 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 text-xs border border-white/20 focus:outline-none focus:ring-2 focus:ring-[#DAEE9A]"
+            />
+            <button
+              type="submit"
+              disabled={isSubscribing}
+              className="h-10 px-4 rounded-lg bg-[#DAEE9A] hover:bg-white text-[#0d2844] font-bold text-xs transition-colors shrink-0 cursor-pointer disabled:opacity-60"
+            >
+              {isSubscribing ? "Joining..." : "Subscribe"}
+            </button>
+          </form>
         </div>
 
         <div>

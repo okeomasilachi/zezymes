@@ -23,7 +23,7 @@ export default async function BlogIndexPage() {
         category: "Agriculture & Soil",
         author: "Agronomy Technical Director",
         publishedAt: new Date(),
-        coverImage: "/images/hero/hero-enzymes.svg",
+        coverImage: "/images/programs/agro-program.jpg",
       },
       {
         id: "art-2",
@@ -33,7 +33,7 @@ export default async function BlogIndexPage() {
         category: "Aquaculture",
         author: "Aquaculture Specialist",
         publishedAt: new Date(Date.now() - 86400000 * 3),
-        coverImage: "/images/products/fish-zyme.svg",
+        coverImage: "/images/products/fish-zyme.jpeg",
       },
       {
         id: "art-3",
@@ -43,7 +43,7 @@ export default async function BlogIndexPage() {
         category: "EnviroTech",
         author: "Environmental Engineer",
         publishedAt: new Date(Date.now() - 86400000 * 7),
-        coverImage: "/images/products/envirotech.svg",
+        coverImage: "/images/programs/envirotech-program.jpg",
       },
     ];
   }

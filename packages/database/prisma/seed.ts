@@ -13,7 +13,7 @@ async function main() {
       name: "Enzymes Agro",
       slug: "agro",
       description: "Organic liquid fertilizers, soil rejuvenators, and livestock bio-enzymes for sustainable agriculture.",
-      image: "/images/products/agric-zyme-3x.svg",
+      image: "/images/programs/agro-program.jpg",
       order: 1,
     },
   });
@@ -25,7 +25,7 @@ async function main() {
       name: "Enzymes EnviroTech",
       slug: "envirotech",
       description: "Industrial biotechnology for crude oil spill remediation, hydrocarbon sludge degradation, and wastewater treatment.",
-      image: "/images/products/envirotech.svg",
+      image: "/images/programs/envirotech-program.jpg",
       order: 2,
     },
   });
@@ -37,7 +37,7 @@ async function main() {
       name: "Enzymes Nutrition",
       slug: "nutrition",
       description: "Cellular nutrition, antioxidant enzyme formulations, and vitality boosters for optimal well-being.",
-      image: "/images/products/life-zyme.svg",
+      image: "/images/programs/nutrition-program.jpg",
       order: 3,
     },
   });
@@ -49,7 +49,7 @@ async function main() {
       name: "Enzymes Personal Care",
       slug: "personal-care",
       description: "Gentle, non-toxic enzyme washes, pet coat revitalizers, and eco-friendly dermal hygiene products.",
-      image: "/images/products/fur-zyme.svg",
+      image: "/images/programs/personal-care-program.jpg",
       order: 4,
     },
   });
@@ -146,8 +146,8 @@ async function main() {
       unit: "Bottle",
       dosageGuide: "Dilute 100ml in 16-20 litres of water for foliar spray every 14 days during active growth.",
       images: [
-        { url: "/images/products/agric-zyme-3x.svg", alt: "Agric Zyme 3x Bottle", isPrimary: true, order: 1 },
-        { url: "/images/products/agric-zyme-field.svg", alt: "Foliar application on healthy crops", isPrimary: false, order: 2 },
+        { url: "/images/products/agric-zyme-3x.jpeg", alt: "Agric Zyme 3x Bottle", isPrimary: true, order: 1 },
+        { url: "/images/features/field-advisory.jpg", alt: "Foliar application on healthy crops", isPrimary: false, order: 2 },
         { url: "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=800&q=80", alt: "Bountiful harvest results", isPrimary: false, order: 3 },
       ],
       variants: [
@@ -173,7 +173,7 @@ async function main() {
       unit: "Bottle",
       dosageGuide: "Apply 50ml per knapsack sprayer across the planting bed prior to and during tillering.",
       images: [
-        { url: "/images/products/ag-zyme.svg", alt: "AG Zyme Crop Pack", isPrimary: true, order: 1 },
+        { url: "/images/products/ag-zyme.jpeg", alt: "AG Zyme Crop Pack", isPrimary: true, order: 1 },
       ],
       variants: [
         { name: "1 Litre Standard", sku: "ZE-AGR-002-1L", size: "1 Litre", price: 16000, stockQuantity: 110 },
@@ -197,7 +197,7 @@ async function main() {
       unit: "Bottle",
       dosageGuide: "Add 10ml into 20 litres of clean drinking water, or mix 250ml per 100kg of prepared poultry feed.",
       images: [
-        { url: "/images/products/poultry-zyme.svg", alt: "Poultry Zyme", isPrimary: true, order: 1 },
+        { url: "/images/products/poultry-zyme.jpeg", alt: "Poultry Zyme", isPrimary: true, order: 1 },
       ],
       variants: [
         { name: "1 Litre Bottle", sku: "ZE-LIV-001-1L", size: "1 Litre", price: 15000, stockQuantity: 180 },
@@ -221,7 +221,7 @@ async function main() {
       unit: "Bottle",
       dosageGuide: "Coat fish pellets with 10ml Fish Zyme per 1kg of feed; allow to air dry for 10 minutes before feeding.",
       images: [
-        { url: "/images/products/fish-zyme.svg", alt: "Fish Zyme Aquaculture", isPrimary: true, order: 1 },
+        { url: "/images/products/fish-zyme.jpeg", alt: "Fish Zyme Aquaculture", isPrimary: true, order: 1 },
       ],
       variants: [
         { name: "1 Litre Standard", sku: "ZE-LIV-002-1L", size: "1 Litre", price: 14500, stockQuantity: 150 },
@@ -245,7 +245,7 @@ async function main() {
       unit: "Bottle",
       dosageGuide: "Administer in morning drinking troughs at 20ml per 50 litres of clean water.",
       images: [
-        { url: "/images/products/livestock-zyme.svg", alt: "Livestock Zyme", isPrimary: true, order: 1 },
+        { url: "/images/products/livestock-zyme.jpeg", alt: "Livestock Zyme", isPrimary: true, order: 1 },
       ],
       variants: [
         { name: "1 Litre", sku: "ZE-LIV-003-1L", size: "1 Litre", price: 17000, stockQuantity: 80 },
@@ -269,7 +269,7 @@ async function main() {
       unit: "Bottle",
       dosageGuide: "Dilute 80ml in 16 litres of water. Spray under leaves during cool morning or late afternoon hours.",
       images: [
-        { url: "/images/products/pesti-zyme.svg", alt: "Pesti Zyme", isPrimary: true, order: 1 },
+        { url: "/images/products/pesti-zyme.jpeg", alt: "Pesti Zyme", isPrimary: true, order: 1 },
       ],
       variants: [
         { name: "1 Litre Bottle", sku: "ZE-AGR-003-1L", size: "1 Litre", price: 19000, stockQuantity: 90 },
@@ -292,7 +292,7 @@ async function main() {
       unit: "Bottle",
       dosageGuide: "Apply 2 litres per hectare diluted in adequate irrigation volume.",
       images: [
-        { url: "/images/products/evergreen-zyme.svg", alt: "Evergreen Zyme", isPrimary: true, order: 1 },
+        { url: "/images/products/evergreen-zyme.jpeg", alt: "Evergreen Zyme", isPrimary: true, order: 1 },
       ],
       variants: [
         { name: "1 Litre", sku: "ZE-AGR-004-1L", size: "1 Litre", price: 16500, stockQuantity: 80 },
@@ -316,7 +316,7 @@ async function main() {
       unit: "Boxed Kit",
       dosageGuide: "Follow the enclosed easy step-by-step watering guide.",
       images: [
-        { url: "/images/products/home-garden-kit.svg", alt: "Home Gardening Kit", isPrimary: true, order: 1 },
+        { url: "/images/programs/agro-program.jpg", alt: "Home Gardening Kit", isPrimary: true, order: 1 },
       ],
       variants: [
         { name: "Standard Urban Pack", sku: "ZE-AGR-005-STD", size: "Standard Kit", price: 22000, stockQuantity: 95 },
@@ -339,7 +339,7 @@ async function main() {
       unit: "Bottle",
       dosageGuide: "Take 1 softgel daily with meals or as advised by a qualified wellness professional.",
       images: [
-        { url: "/images/products/life-zyme.svg", alt: "Life Zyme CoQ10", isPrimary: true, order: 1 },
+        { url: "/images/programs/nutrition-program.jpg", alt: "Life Zyme CoQ10", isPrimary: true, order: 1 },
       ],
       variants: [
         { name: "60 Capsules Bottle", sku: "ZE-NUT-001-60", size: "60 Caps", price: 25000, stockQuantity: 150 },
@@ -362,7 +362,7 @@ async function main() {
       unit: "Bottle",
       dosageGuide: "Massage into wet coat, leave for 3-5 minutes for enzyme action, then rinse thoroughly.",
       images: [
-        { url: "/images/products/fur-zyme.svg", alt: "Fur Zyme Pet Shampoo", isPrimary: true, order: 1 },
+        { url: "/images/programs/personal-care-program.jpg", alt: "Fur Zyme Pet Shampoo", isPrimary: true, order: 1 },
       ],
       variants: [
         { name: "500 ml Bottle", sku: "ZE-PET-001-500", size: "500ml", price: 8500, stockQuantity: 110 },
@@ -385,7 +385,7 @@ async function main() {
       unit: "Drum",
       dosageGuide: "Consult Zenith Technical Field Engineers for site-specific treatment protocols.",
       images: [
-        { url: "/images/products/envirotech.svg", alt: "EnviroTech Drum", isPrimary: true, order: 1 },
+        { url: "/images/programs/envirotech-program.jpg", alt: "EnviroTech Drum", isPrimary: true, order: 1 },
       ],
       variants: [
         { name: "25 Litres Industrial Keg", sku: "ZE-ENV-001-25L", size: "25L", price: 145000, stockQuantity: 25 },
@@ -491,7 +491,7 @@ async function main() {
       excerpt: "How biological enzymes revolutionize feed conversion, cut pond water cloudiness, and safeguard fingerling survival.",
       category: "Aquaculture",
       readingTime: "4 min read",
-      coverImage: "/images/products/fish-zyme.svg",
+      coverImage: "/images/products/fish-zyme.jpeg",
       content: "Aquaculture productivity depends directly on protein conversion efficiency. When fish consume pellet feed enriched with bio-catalytic enzymes, digestive enzymes pre-breakdown complex starches and dense proteins, allowing near 90% nutrient uptake. Concurrently, unabsorbed feed excreted into the pond water is digested on the pond bottom, eliminating dangerous ammonia spikes.",
     },
     {
@@ -500,7 +500,7 @@ async function main() {
       excerpt: "Strengthening avian immunity against seasonal outbreaks without over-reliance on synthetic antibiotics.",
       category: "Poultry",
       readingTime: "5 min read",
-      coverImage: "/images/products/poultry-zyme.svg",
+      coverImage: "/images/products/poultry-zyme.jpeg",
       content: "Commercial broiler and layer management demands consistent biosecurity. Organic feed enzymes actively maintain intestinal pH balance and stimulate gut-associated lymphoid tissues (GALT). By fortifying the bird's natural mucosal barrier, farms experience up to 70% decrease in seasonal mortality while maintaining uniform growth trajectories.",
     },
     {
@@ -509,7 +509,7 @@ async function main() {
       excerpt: "Practical biological approaches to cattle, goat, and swine nutrition in tropical climates.",
       category: "Livestock",
       readingTime: "6 min read",
-      coverImage: "/images/products/livestock-zyme.svg",
+      coverImage: "/images/products/livestock-zyme.jpeg",
       content: "Ruminant digestive systems require efficient cellulose decomposition. Supplemental cellulase and phytase enzymes enable cattle to extract maximum caloric value from dry-season forage and crop residues, preventing metabolic acidosis and drastically boosting daily weight gain.",
     },
   ];

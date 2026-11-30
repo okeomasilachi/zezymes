@@ -71,12 +71,14 @@ export default async function CustomerOrdersPage() {
                   <span className="font-mono font-bold text-slate-900">{o.orderNumber}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Badge variant="outline" className="text-[10px] font-bold">
-                    {o.status}
+                  <Badge variant="outline" className="text-[10px] font-bold text-slate-700">
+                    Order: {o.status.replace(/_/g, " ")}
                   </Badge>
-                  <Badge className="text-[10px] bg-emerald-100 text-[#1E73BE] font-bold">
-                    {o.paymentStatus}
-                  </Badge>
+                  {o.paymentStatus !== o.status && (
+                    <Badge className="text-[10px] bg-emerald-100 text-[#1E73BE] font-bold">
+                      Payment: {o.paymentStatus}
+                    </Badge>
+                  )}
                 </div>
               </div>
 

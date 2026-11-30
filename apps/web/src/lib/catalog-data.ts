@@ -754,20 +754,20 @@ export const FALLBACK_DIVISIONS = [
     name: "Zenith Energy Enzymes EnviroTech",
     tagline: "Environmental & Industrial Ecology",
     description: "High-performance bio-catalytic enzymes engineered to accelerate the natural decomposition of complex hydrocarbons, petroleum sludge, and industrial effluents into environmentally safe byproducts.",
-    image: "/images/programs/envirotech-program.svg",
+    image: "/images/programs/envirotech-program.jpg",
   },
   {
     slug: "nutrition",
     name: "Zenith Energy Enzymes Nutrition",
     tagline: "Cellular Nutrition & Antioxidant Vitality",
     description: "Specialized dietary supplements designed to enhance mitochondrial energy synthesis, protect cardiovascular health, and support healthy cellular longevity.",
-    image: "/images/programs/nutrition-program.svg",
+    image: "/images/programs/nutrition-program.jpg",
   },
   {
     slug: "personal-care",
     name: "Zenith Energy Enzymes Personal Care",
     tagline: "Gentle Pet & Dermal Hygiene",
     description: "Organic pet grooming formulas and eco-conscious hygiene products which naturally eliminate organic odors at the source and support coat luster without harsh chemical residues.",
-    image: "/images/programs/personal-care-program.svg",
+    image: "/images/programs/personal-care-program.jpg",
   },
 ];

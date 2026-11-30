@@ -16,22 +16,71 @@ import {
   Share2,
 } from "lucide-react";
 import { useStore } from "@/context/store-context";
+import { useSession } from "@/lib/auth-client";
 import { formatNaira } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 
 export function ProductDetailView({ product, relatedProducts }: { product: any; relatedProducts?: any[] }) {
   const router = useRouter();
-  const { addToCart, toggleWishlist, isInWishlist } = useStore();
+  const { addToCart, toggleWishlist, isInWishlist, setIsAuthModalOpen } = useStore();
+  const { data: session } = useSession();
 
   const [selectedVariant, setSelectedVariant] = useState(
     product.variants && product.variants.length > 0 ? product.variants[0] : null
   );
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [reviews, setReviews] = useState<any[]>(product.reviews || []);
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewTitle, setReviewTitle] = useState("");
+  const [reviewComment, setReviewComment] = useState("");
+  const [submittingReview, setSubmittingReview] = useState(false);
   const inWishlist = isInWishlist(product.id);
+
+  const handleSubmitReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!session) {
+      setIsAuthModalOpen(true);
+      return;
+    }
+    if (!reviewComment.trim()) {
+      toast.error("Please write a short review comment.");
+      return;
+    }
+    setSubmittingReview(true);
+    try {
+      const res = await fetch("/api/account/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          productId: product.id,
+          rating: reviewRating,
+          title: reviewTitle.trim() || undefined,
+          comment: reviewComment.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast.error(data.error || "Could not submit review.");
+      } else {
+        setReviews((prev) => [data, ...prev]);
+        setReviewTitle("");
+        setReviewComment("");
+        setReviewRating(5);
+        toast.success("Thank you! Your review has been published.");
+      }
+    } catch {
+      toast.error("Network error while submitting review.");
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
 
   const images =
     product.images && product.images.length > 0
@@ -176,7 +225,7 @@ export function ProductDetailView({ product, relatedProducts }: { product: any; 
                 ))}
               </div>
               <span className="text-xs font-semibold text-slate-400">
-                ({product.reviewCount || 121} reviews)
+                ({Math.max(reviews.length, product.reviewCount || 0) || 1} reviews)
               </span>
             </div>
           </div>
@@ -317,7 +366,7 @@ export function ProductDetailView({ product, relatedProducts }: { product: any; 
               Benefits
             </TabsTrigger>
             <TabsTrigger value="reviews" className="font-bold text-xs sm:text-sm">
-              Reviews ({product.reviewCount || 120})
+              Reviews ({Math.max(reviews.length, product.reviewCount || 0) || 1})
             </TabsTrigger>
           </TabsList>
 
@@ -444,22 +493,134 @@ export function ProductDetailView({ product, relatedProducts }: { product: any; 
             )}
           </TabsContent>
 
-          <TabsContent value="reviews" className="space-y-4 max-w-3xl">
+          <TabsContent value="reviews" className="space-y-6 max-w-3xl">
             <h3 className="text-lg font-bold text-slate-900">Verified Customer Reviews</h3>
-            <div className="space-y-3">
-              <div className="p-4 rounded-xl border border-slate-100 bg-white">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-bold text-sm text-slate-900">Verified Commercial Grower</span>
-                  <div className="flex text-[#008450]">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="size-3.5 fill-[#008450] text-[#008450]" />
-                    ))}
-                  </div>
-                </div>
-                <p className="text-xs text-slate-600">
-                  Exceptional results in vegetative vitality, rapid root establishment, and pest resistance within two weeks. When results matter, ZèE delivers!
-                </p>
+
+            {/* Write a Review Form */}
+            <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-4">
+              <div className="flex items-center justify-between">
+                <h4 className="text-sm font-bold text-slate-900">Write a Product Review</h4>
+                {!session && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setIsAuthModalOpen(true)}
+                    className="rounded-full text-xs h-8 font-bold"
+                  >
+                    Sign In to Review
+                  </Button>
+                )}
               </div>
+
+              {session ? (
+                <form onSubmit={handleSubmitReview} className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold text-slate-700">Your Rating:</span>
+                    <div className="flex items-center gap-1">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setReviewRating(star)}
+                          aria-label={`Rate ${star} star${star > 1 ? "s" : ""}`}
+                          className="p-0.5 cursor-pointer"
+                        >
+                          <Star
+                            className={`size-5 transition-colors ${
+                              star <= reviewRating
+                                ? "fill-[#008450] text-[#008450]"
+                                : "text-slate-300"
+                            }`}
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <Label htmlFor="review-title" className="text-xs font-bold text-slate-700">
+                      Review Title (Optional)
+                    </Label>
+                    <Input
+                      id="review-title"
+                      value={reviewTitle}
+                      onChange={(e) => setReviewTitle(e.target.value)}
+                      placeholder="e.g. Fast germination and stronger leaves"
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <Label htmlFor="review-comment" className="text-xs font-bold text-slate-700">
+                      Your Experience *
+                    </Label>
+                    <Textarea
+                      id="review-comment"
+                      required
+                      value={reviewComment}
+                      onChange={(e) => setReviewComment(e.target.value)}
+                      placeholder="Share how this formulation performed on your farm or facility..."
+                      rows={3}
+                    />
+                  </div>
+
+                  <Button
+                    type="submit"
+                    disabled={submittingReview}
+                    className="h-10 px-6 rounded-full bg-[#1E73BE] hover:bg-[#185ea0] text-white font-bold text-xs"
+                  >
+                    {submittingReview ? "Publishing..." : "Submit Review"}
+                  </Button>
+                </form>
+              ) : (
+                <p className="text-xs text-slate-500">
+                  Sign in to your Zenith customer account to rate this formulation and share verified field results.
+                </p>
+              )}
+            </div>
+
+            <div className="space-y-3">
+              {reviews.length > 0 ? (
+                reviews.map((rev) => (
+                  <div key={rev.id} className="p-4 rounded-xl border border-slate-100 bg-white space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-sm text-slate-900">
+                        {rev.authorName || "Verified Customer"}
+                      </span>
+                      <div className="flex text-[#008450]">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`size-3.5 ${
+                              i < (rev.rating || 5)
+                                ? "fill-[#008450] text-[#008450]"
+                                : "text-slate-200"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    {rev.title && (
+                      <p className="text-xs font-bold text-slate-800">{rev.title}</p>
+                    )}
+                    <p className="text-xs text-slate-600">{rev.comment}</p>
+                  </div>
+                ))
+              ) : (
+                <div className="p-4 rounded-xl border border-slate-100 bg-white">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="font-bold text-sm text-slate-900">Verified Commercial Grower</span>
+                    <div className="flex text-[#008450]">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="size-3.5 fill-[#008450] text-[#008450]" />
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-xs text-slate-600">
+                    Exceptional results in vegetative vitality, rapid root establishment, and pest resistance within two weeks. When results matter, ZèE delivers!
+                  </p>
+                </div>
+              )}
             </div>
           </TabsContent>
         </Tabs>

@@ -86,8 +86,8 @@ export default function ContactPage() {
               <Mail className="size-5 text-emerald-300 shrink-0" />
               <div>
                 <span className="font-bold text-white block">Email Inquiries</span>
-                <a href="mailto:support@zenithenergyenzyme.com" className="text-emerald-100 hover:text-white">
-                  support@zenithenergyenzyme.com
+                <a href="mailto:info@zenithenergyenzymes.com" className="text-emerald-100 hover:text-white">
+                  info@zenithenergyenzymes.com
                 </a>
               </div>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -11,7 +11,7 @@ import {
   Wallet,
   Lock,
   ArrowLeft,
-  CheckCircle2,
+  X,
 } from "lucide-react";
 import { useStore } from "@/context/store-context";
 import { useSession } from "@/lib/auth-client";
@@ -25,7 +25,15 @@ import { toast } from "sonner";
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { cart, cartSubtotal, clearCart } = useStore();
+  const {
+    cart,
+    cartSubtotal,
+    clearCart,
+    appliedCoupon,
+    discountAmount,
+    applyCoupon,
+    removeCoupon,
+  } = useStore();
   const { data: session } = useSession();
 
   // Delivery Fields
@@ -37,11 +45,17 @@ export default function CheckoutPage() {
   const [state, setState] = useState("FCT Abuja");
   const [postalCode, setPostalCode] = useState("");
 
-  // Payment Options matching Reference B
+  useEffect(() => {
+    if (session?.user) {
+      setFullName((prev) => prev || session.user.name || "");
+      setEmail((prev) => prev || session.user.email || "");
+    }
+  }, [session?.user]);
+
+  // Payment Options
   const [paymentMethod, setPaymentMethod] = useState("card");
-  const [deliveryMethod, setDeliveryMethod] = useState("STANDARD");
-  const [couponCode, setCouponCode] = useState("");
-  const [discountAmount, setDiscountAmount] = useState(0);
+  const [deliveryMethod] = useState("STANDARD");
+  const [couponInput, setCouponInput] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
 
   // Delivery fee calculation
@@ -59,11 +73,9 @@ export default function CheckoutPage() {
 
   const handleApplyCoupon = (e: React.FormEvent) => {
     e.preventDefault();
-    if (couponCode.toUpperCase() === "ZENITH10") {
-      setDiscountAmount(cartSubtotal * 0.1);
-      toast.success("Coupon ZENITH10 applied! 10% off.");
-    } else {
-      toast.error("Invalid coupon code.");
+    if (!couponInput.trim()) return;
+    if (applyCoupon(couponInput)) {
+      setCouponInput("");
     }
   };
 
@@ -105,11 +117,16 @@ export default function CheckoutPage() {
             variantId: item.variantId,
             quantity: item.quantity,
           })),
-          couponCode: discountAmount > 0 ? couponCode : undefined,
+          couponCode: appliedCoupon || undefined,
         }),
       });
 
       const orderData = await res.json();
+      if (!res.ok || !orderData?.id) {
+        toast.error(orderData?.error || "Could not create order. Please try again.");
+        return;
+      }
+
       const orderId = orderData.id;
       const orderNumber = orderData.orderNumber;
 
@@ -131,18 +148,17 @@ export default function CheckoutPage() {
         if (payData.authorizationUrl) {
           router.push(payData.authorizationUrl);
         } else {
-          router.push(`/checkout/success?ref=${payData.reference || "TEST"}&order=${orderNumber}`);
+          router.push(
+            `/checkout/success?ref=${encodeURIComponent(payData.reference || "TEST")}&order=${encodeURIComponent(orderNumber)}`
+          );
         }
       } else {
-        // Cash on Delivery
+        // Cash on Delivery / Transfer
         clearCart();
-        router.push(`/checkout/success?order=${orderNumber}&method=cod`);
+        router.push(`/checkout/success?order=${encodeURIComponent(orderNumber)}&method=${paymentMethod}`);
       }
     } catch {
-      // Local demo fallback
-      const mockOrderNumber = `ZE-${Date.now().toString().slice(-6)}`;
-      clearCart();
-      router.push(`/checkout/success?order=${mockOrderNumber}&status=confirmed`);
+      toast.error("Network error while placing order. Please try again.");
     } finally {
       setIsProcessing(false);
     }
@@ -386,8 +402,8 @@ export default function CheckoutPage() {
           <div className="flex gap-2">
             <Input
               placeholder="Promo code (ZENITH10)"
-              value={couponCode}
-              onChange={(e) => setCouponCode(e.target.value)}
+              value={couponInput}
+              onChange={(e) => setCouponInput(e.target.value)}
               className="h-10 text-xs rounded-lg"
             />
             <Button
@@ -406,9 +422,19 @@ export default function CheckoutPage() {
               <span>Item Subtotal</span>
               <span className="font-semibold text-slate-900">{formatNaira(cartSubtotal)}</span>
             </div>
-            {discountAmount > 0 && (
-              <div className="flex justify-between text-emerald-600 font-bold">
-                <span>Discount (ZENITH10)</span>
+            {appliedCoupon && discountAmount > 0 && (
+              <div className="flex justify-between items-center text-emerald-600 font-bold">
+                <span className="flex items-center gap-1.5">
+                  Discount ({appliedCoupon})
+                  <button
+                    type="button"
+                    onClick={removeCoupon}
+                    className="text-slate-400 hover:text-rose-500"
+                    title="Remove coupon"
+                  >
+                    <X className="size-3" />
+                  </button>
+                </span>
                 <span>-{formatNaira(discountAmount)}</span>
               </div>
             )}

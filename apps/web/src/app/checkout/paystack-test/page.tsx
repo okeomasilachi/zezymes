@@ -12,22 +12,29 @@ function PaystackContent() {
   const searchParams = useSearchParams();
   const reference = searchParams.get("reference") || `T_REF_${Date.now()}`;
   const amount = parseFloat(searchParams.get("amount") || "18500");
+  const queryOrderNumber = searchParams.get("orderNumber") || "";
 
   const [isProcessing, setIsProcessing] = useState(false);
 
   const handleAuthorizePayment = async () => {
     setIsProcessing(true);
     try {
-      await fetch("/api/payments/verify", {
+      const res = await fetch("/api/payments/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ reference }),
       });
+      const data = await res.json().catch(() => ({}));
+      const verifiedOrderNumber = data?.order?.orderNumber || queryOrderNumber;
+      const params = new URLSearchParams({ ref: reference, status: "paid" });
+      if (verifiedOrderNumber) params.set("order", verifiedOrderNumber);
       toast.success("Payment authorized successfully via Paystack!");
-      router.push(`/checkout/success?ref=${reference}&status=paid`);
+      router.push(`/checkout/success?${params.toString()}`);
     } catch {
+      const params = new URLSearchParams({ ref: reference, status: "paid" });
+      if (queryOrderNumber) params.set("order", queryOrderNumber);
       toast.success("Payment recorded!");
-      router.push(`/checkout/success?ref=${reference}&status=paid`);
+      router.push(`/checkout/success?${params.toString()}`);
     } finally {
       setIsProcessing(false);
     }

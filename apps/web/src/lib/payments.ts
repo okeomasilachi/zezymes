@@ -41,9 +41,10 @@ export async function initializePaystackPayment(data: {
   if (isMockMode()) {
     return {
       data: {
-        authorizationUrl: `/checkout/paystack-test?reference=${reference}&amount=${order.totalAmount}&orderId=${order.id}`,
+        authorizationUrl: `/checkout/paystack-test?reference=${encodeURIComponent(reference)}&amount=${order.totalAmount}&orderId=${encodeURIComponent(order.id)}&orderNumber=${encodeURIComponent(order.orderNumber)}`,
         accessCode: `ACC_${Date.now()}`,
         reference,
+        orderNumber: order.orderNumber,
         mode: "mock",
       },
       status: 200 as const,
@@ -67,7 +68,8 @@ export async function initializePaystackPayment(data: {
         amount: amountInKobo,
         reference,
         callback_url:
-          data.callbackUrl || `${appUrl}/checkout/success?ref=${reference}`,
+          data.callbackUrl ||
+          `${appUrl}/checkout/success?ref=${encodeURIComponent(reference)}&order=${encodeURIComponent(order.orderNumber)}`,
         metadata: { orderId: order.id, orderNumber: order.orderNumber },
       }),
     });
@@ -85,6 +87,7 @@ export async function initializePaystackPayment(data: {
         authorizationUrl: resData.data.authorization_url,
         accessCode: resData.data.access_code,
         reference,
+        orderNumber: order.orderNumber,
         mode: "live",
       },
       status: 200 as const,
@@ -92,9 +95,10 @@ export async function initializePaystackPayment(data: {
   } catch {
     return {
       data: {
-        authorizationUrl: `/checkout/paystack-test?reference=${reference}&amount=${order.totalAmount}&orderId=${order.id}`,
+        authorizationUrl: `/checkout/paystack-test?reference=${encodeURIComponent(reference)}&amount=${order.totalAmount}&orderId=${encodeURIComponent(order.id)}&orderNumber=${encodeURIComponent(order.orderNumber)}`,
         accessCode: `ACC_${Date.now()}`,
         reference,
+        orderNumber: order.orderNumber,
         mode: "mock_fallback",
       },
       status: 200 as const,

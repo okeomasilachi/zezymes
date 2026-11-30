@@ -24,13 +24,13 @@ export default async function ProgramDetailPage({ params }: Props) {
 
   // Map to program graphics if available
   const programGraphics: Record<string, string> = {
-    agro: "/images/programs/agro-program.svg",
-    envirotech: "/images/programs/envirotech-program.svg",
-    nutrition: "/images/programs/nutrition-program.svg",
-    "personal-care": "/images/programs/personal-care-program.svg",
+    agro: "/images/programs/agro-program.jpg",
+    envirotech: "/images/programs/envirotech-program.jpg",
+    nutrition: "/images/programs/nutrition-program.jpg",
+    "personal-care": "/images/programs/personal-care-program.jpg",
   };
 
-  const graphicUrl = programGraphics[slug] || division.image || "/images/hero/hero-enzymes.svg";
+  const graphicUrl = programGraphics[slug] || division.image || "/images/programs/agro-program.jpg";
 
   return (
     <div className="py-8 space-y-12">
