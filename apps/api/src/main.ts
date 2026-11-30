@@ -1,13 +1,17 @@
 import "dotenv/config";
 import { NestFactory } from "@nestjs/core";
 import { ValidationPipe } from "@nestjs/common";
-import { toNodeHandler } from "better-auth/node";
 import helmet from "helmet";
 import express from "express";
 import { AppModule } from "./app.module";
-import { auth } from "./auth/auth.config";
+import { getAuth, getBetterAuthNode } from "./auth/auth.config";
 
 async function bootstrap() {
+  const [auth, { toNodeHandler }] = await Promise.all([
+    getAuth(),
+    getBetterAuthNode(),
+  ]);
+
   const app = await NestFactory.create(AppModule, {
     bodyParser: false,
   });
@@ -31,10 +35,8 @@ async function bootstrap() {
     allowedHeaders: ["Content-Type", "Authorization", "x-paystack-signature"],
   });
 
-  // Mount Better Auth handler BEFORE express.json() so it can read raw streams
   expressApp.all("/api/auth/*splat", toNodeHandler(auth));
 
-  // Standard JSON & URL-encoded body parsing for NestJS routes (preserving rawBody for webhooks)
   expressApp.use(
     express.json({
       verify: (req: any, _res, buf) => {

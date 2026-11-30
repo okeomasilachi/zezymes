@@ -6,8 +6,7 @@ import {
   ForbiddenException,
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
-import { fromNodeHeaders } from "better-auth/node";
-import { auth, AppRole } from "./auth.config";
+import { getAuth, getBetterAuthNode, AppRole } from "./auth.config";
 import { ROLES_KEY, PUBLIC_KEY } from "./decorators";
 
 @Injectable()
@@ -21,6 +20,11 @@ export class AuthGuard implements CanActivate {
     ]);
 
     const req = context.switchToHttp().getRequest();
+    const [auth, { fromNodeHeaders }] = await Promise.all([
+      getAuth(),
+      getBetterAuthNode(),
+    ]);
+
     const session = await auth.api.getSession({
       headers: fromNodeHeaders(req.headers),
     });

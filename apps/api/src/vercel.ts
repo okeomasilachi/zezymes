@@ -3,11 +3,10 @@ import "dotenv/config";
 import { NestFactory } from "@nestjs/core";
 import { ValidationPipe } from "@nestjs/common";
 import { ExpressAdapter } from "@nestjs/platform-express";
-import { toNodeHandler } from "better-auth/node";
 import helmet from "helmet";
 import express from "express";
 import { AppModule } from "./app.module";
-import { auth } from "./auth/auth.config";
+import { getAuth, getBetterAuthNode } from "./auth/auth.config";
 
 const server = express();
 let initPromise: Promise<typeof server> | null = null;
@@ -15,6 +14,11 @@ let initPromise: Promise<typeof server> | null = null;
 async function bootstrapServer() {
   if (!initPromise) {
     initPromise = (async () => {
+      const [auth, { toNodeHandler }] = await Promise.all([
+        getAuth(),
+        getBetterAuthNode(),
+      ]);
+
       const app = await NestFactory.create(AppModule, new ExpressAdapter(server), {
         bodyParser: false,
       });

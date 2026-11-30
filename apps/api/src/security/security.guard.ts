@@ -6,47 +6,62 @@ import {
   HttpStatus,
   Logger,
 } from "@nestjs/common";
-import arcjet, { shield, detectBot, tokenBucket } from "@arcjet/node";
 
 const hasRealKey =
   typeof process.env.ARCJET_KEY === "string" &&
   process.env.ARCJET_KEY.startsWith("ajkey_");
 
-const mode = hasRealKey ? "LIVE" : "DRY_RUN";
+const dynamicImport = new Function("specifier", "return import(specifier)") as (
+  specifier: string,
+) => Promise<any>;
 
-// General API Arcjet instance
-const ajGeneral = arcjet({
-  key: process.env.ARCJET_KEY || "ajkey_dry_run_placeholder",
-  characteristics: ["ip.src"],
-  rules: [
-    shield({ mode }),
-    detectBot({
-      mode,
-      allow: ["CATEGORY:SEARCH_ENGINE", "CATEGORY:PREVIEW", "POSTMAN", "CURL"],
-    }),
-    tokenBucket({
-      mode,
-      refillRate: 60,
-      interval: 60,
-      capacity: 120,
-    }),
-  ],
-});
+let arcjetClientsPromise: Promise<{ ajGeneral: any; ajStrict: any }> | null = null;
 
-// Stricter Arcjet instance for auth & checkout endpoints
-const ajStrict = arcjet({
-  key: process.env.ARCJET_KEY || "ajkey_dry_run_placeholder",
-  characteristics: ["ip.src"],
-  rules: [
-    shield({ mode }),
-    tokenBucket({
-      mode,
-      refillRate: 10,
-      interval: 60,
-      capacity: 20,
-    }),
-  ],
-});
+function getArcjetClients() {
+  if (!arcjetClientsPromise) {
+    arcjetClientsPromise = (async () => {
+      const mod = await dynamicImport("@arcjet/node");
+      const arcjet = mod.default || mod;
+      const { shield, detectBot, tokenBucket } = mod;
+      const mode = hasRealKey ? "LIVE" : "DRY_RUN";
+
+      const ajGeneral = arcjet({
+        key: process.env.ARCJET_KEY || "ajkey_dry_run_placeholder",
+        characteristics: ["ip.src"],
+        rules: [
+          shield({ mode }),
+          detectBot({
+            mode,
+            allow: ["CATEGORY:SEARCH_ENGINE", "CATEGORY:PREVIEW", "POSTMAN", "CURL"],
+          }),
+          tokenBucket({
+            mode,
+            refillRate: 60,
+            interval: 60,
+            capacity: 120,
+          }),
+        ],
+      });
+
+      const ajStrict = arcjet({
+        key: process.env.ARCJET_KEY || "ajkey_dry_run_placeholder",
+        characteristics: ["ip.src"],
+        rules: [
+          shield({ mode }),
+          tokenBucket({
+            mode,
+            refillRate: 10,
+            interval: 60,
+            capacity: 20,
+          }),
+        ],
+      });
+
+      return { ajGeneral, ajStrict };
+    })();
+  }
+  return arcjetClientsPromise;
+}
 
 @Injectable()
 export class SecurityGuard implements CanActivate {
@@ -54,7 +69,6 @@ export class SecurityGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     if (!hasRealKey) {
-      // Dry-run mode when ARCJET_KEY is not yet configured
       return true;
     }
 
@@ -66,6 +80,7 @@ export class SecurityGuard implements CanActivate {
       (path.startsWith("/api/orders") && req.method === "POST");
 
     try {
+      const { ajGeneral, ajStrict } = await getArcjetClients();
       const client = isSensitive ? ajStrict : ajGeneral;
       const decision = await client.protect(req, { requested: 1 });
 
