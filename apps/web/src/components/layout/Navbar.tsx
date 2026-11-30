@@ -211,7 +211,7 @@ export function Navbar() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search Product..."
-              className="w-full h-10 pl-4 pr-10 text-sm bg-slate-50 border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-[#1E73BE]/20 focus:border-[#1E73BE] transition-all placeholder:text-slate-400"
+              className="w-full h-10 pl-4 pr-10 text-sm text-slate-900 bg-slate-50 border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-[#1E73BE]/20 focus:border-[#1E73BE] transition-all placeholder:text-slate-400"
             />
             <button
               type="submit"

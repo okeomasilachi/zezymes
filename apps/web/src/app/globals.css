@@ -91,6 +91,20 @@
     font-family: var(--font-dm-sans), system-ui, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
+  input,
+  textarea,
+  select {
+    color: #0f172a;
+    caret-color: #0f172a;
+  }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: #0f172a !important;
+    box-shadow: 0 0 0px 1000px #ffffff inset;
+  }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-syne), system-ui, sans-serif;
     font-feature-settings: "ss01" 1, "ss02" 1;
@@ -99,6 +113,7 @@
 }
 
 html {
+  color-scheme: light;
   scroll-behavior: smooth;
 }
 

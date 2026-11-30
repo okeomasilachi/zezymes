@@ -144,7 +144,7 @@ export function CartDrawer() {
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value)}
                 placeholder="Discount code (e.g. ZENITH10)"
-                className="flex-1 h-9 px-3 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#1E73BE]"
+                className="flex-1 h-9 px-3 text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#1E73BE] placeholder:text-slate-400"
               />
               <Button
                 type="submit"
