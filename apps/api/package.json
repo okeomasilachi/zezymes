@@ -11,9 +11,9 @@
   "dependencies": {
     "@arcjet/nest": "^1.16.0",
     "@arcjet/node": "^1.16.0",
-    "@nestjs/common": "^12.6.0",
-    "@nestjs/core": "^12.6.0",
-    "@nestjs/platform-express": "^12.6.0",
+    "@nestjs/common": "^11.2.12",
+    "@nestjs/core": "^11.2.12",
+    "@nestjs/platform-express": "^11.2.12",
     "@prisma/client": "^5.22.0",
     "@zenith/database": "workspace:*",
     "better-auth": "^1.7.27",
