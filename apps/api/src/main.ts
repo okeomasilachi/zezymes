@@ -23,6 +23,7 @@ async function bootstrap() {
   app.enableCors({
     origin: [
       process.env.APP_URL || "http://localhost:3000",
+      "https://zezymes.vercel.app",
       "http://localhost:3000",
     ],
     methods: "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS",

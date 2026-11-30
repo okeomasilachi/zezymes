@@ -25,6 +25,7 @@ export const auth: any = betterAuth({
     "zenith-energy-enzymes-super-secure-auth-secret-key-2026",
   trustedOrigins: [
     process.env.APP_URL || "http://localhost:3000",
+    "https://zezymes.vercel.app",
     "http://localhost:3000",
     "http://localhost:4000",
   ],
